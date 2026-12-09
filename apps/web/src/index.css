@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 15% 15%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 210 15% 15%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 15% 15%;
+    
+    --primary: 210 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 180 65% 45%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 10% 40%;
+    
+    --accent: 210 80% 92%;
+    --accent-foreground: 210 100% 30%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 210 100% 45%;
+    
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Mobile Nav Variables */
+    --bottom-nav-height: 4rem;
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+
+    /* FastTransfer Status Colors */
+    --ft-sent: 210 100% 50%;
+    --ft-pending: 38 92% 50%;
+    --ft-completed: 142 71% 45%;
+    --ft-cancelled: 0 84% 60%;
+
+    /* Chart & Badge Colors */
+    --chart-income: 210 100% 50%;
+    --chart-expense: 0 84% 60%;
+    --badge-active-bg: 142 71% 45%;
+    --badge-active-text: 142 71% 30%;
+    --badge-locked-bg: 0 84% 60%;
+    --badge-locked-text: 0 84% 40%;
+  }
+
+  .dark {
+    --background: 210 20% 8%;
+    --foreground: 210 10% 95%;
+    
+    --card: 210 18% 12%;
+    --card-foreground: 210 10% 95%;
+    
+    --popover: 210 18% 12%;
+    --popover-foreground: 210 10% 95%;
+    
+    --primary: 210 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 180 65% 50%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --muted: 210 15% 18%;
+    --muted-foreground: 210 10% 65%;
+    
+    --accent: 210 60% 20%;
+    --accent-foreground: 210 80% 85%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    --border: 210 15% 22%;
+    --input: 210 15% 22%;
+    --ring: 210 100% 55%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* FastTransfer Status Colors Dark */
+    --ft-sent: 210 100% 60%;
+    --ft-pending: 38 92% 60%;
+    --ft-completed: 142 71% 55%;
+    --ft-cancelled: 0 84% 65%;
+
+    /* Chart & Badge Colors Dark */
+    --chart-income: 210 100% 60%;
+    --chart-expense: 0 84% 65%;
+    --badge-active-bg: 142 71% 45%;
+    --badge-active-text: 142 71% 60%;
+    --badge-locked-bg: 0 84% 60%;
+    --badge-locked-text: 0 84% 70%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: clip;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .pb-safe {
+    padding-bottom: calc(var(--bottom-nav-height) + var(--safe-area-bottom));
+  }
+
+  .mb-safe {
+    margin-bottom: calc(var(--bottom-nav-height) + var(--safe-area-bottom));
+  }
+
+  .masked-account {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+  }
+
+  /* FastTransfer Utilities */
+  .ft-card-hover {
+    @apply transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer active:scale-[0.99];
+  }
+  
+  .ft-form-field {
+    @apply transition-all duration-200 focus-within:ring-2 focus-within:ring-primary/20;
+  }
+
+  /* Transfer & Direct Deposit Utilities */
+  .transfer-card {
+    @apply shadow-lg rounded-2xl border border-border bg-card text-card-foreground overflow-hidden;
+  }
+
+  .dd-info-panel {
+    @apply bg-muted/40 rounded-xl p-4 border border-border/50 transition-colors hover:bg-muted/60;
+  }
+}
