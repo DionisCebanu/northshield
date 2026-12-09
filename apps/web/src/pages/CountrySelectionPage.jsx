@@ -1,9 +1,8 @@
+import { ROUTES } from '@/routes/paths.js';
 import React, { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import CountryCard from '@/components/CountryCard.jsx';
 import CountrySearchInput from '@/components/CountrySearchInput.jsx';
 import { Button } from '@/components/ui/button';
@@ -28,7 +27,7 @@ function CountrySelectionPage() {
 
   const handleSelectCountry = (country) => {
     setSelectedCountry(country);
-    navigate('/fasttransfer/global/method');
+    navigate(ROUTES.TRANSFER_METHOD);
   };
 
   return (
@@ -37,14 +36,13 @@ function CountrySelectionPage() {
         <title>Select Destination - Global Transfer</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
             <Button
               variant="ghost"
-              onClick={() => navigate('/fasttransfer/global')}
+              onClick={() => navigate(ROUTES.GLOBAL_TRANSFER)}
               className="mb-6 transition-all duration-200 active:scale-[0.98]"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -89,7 +87,6 @@ function CountrySelectionPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

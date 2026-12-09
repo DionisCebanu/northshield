@@ -50,7 +50,7 @@ function InvestingProductCard({ product, onClick }) {
             </div>
           </div>
 
-          <Button variant="ghost" className="w-full justify-between group transition-all duration-200">
+          <Button type="button" onClick={event => { event.stopPropagation(); onClick?.(); }} variant="ghost" className="w-full justify-between group transition-all duration-200">
             View holdings
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
           </Button>

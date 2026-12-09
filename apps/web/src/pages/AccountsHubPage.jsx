@@ -1,10 +1,9 @@
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import AccountCard from '@/components/AccountCard.jsx';
 import DepositModal from '@/components/DepositModal.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -55,8 +54,7 @@ function AccountsHubPage() {
         <title>{t('accountsHub.title')} - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -85,7 +83,7 @@ function AccountsHubPage() {
                       <div key={account.id} className="relative group">
                         <AccountCard 
                           account={account} 
-                          onClick={() => navigate(`/account/${account.id}`)}
+                          onClick={() => navigate(generatePath(ROUTES.ACCOUNT_DETAILS, { id: account.id }))}
                         />
                         <Button 
                           variant="secondary" 
@@ -117,7 +115,7 @@ function AccountsHubPage() {
                       <AccountCard 
                         key={account.id} 
                         account={account} 
-                        onClick={() => navigate(`/account/${account.id}`)}
+                        onClick={() => navigate(generatePath(ROUTES.ACCOUNT_DETAILS, { id: account.id }))}
                       />
                     ))}
                   </div>
@@ -156,10 +154,10 @@ function AccountsHubPage() {
                               </div>
                             </div>
                             <div className="flex gap-2 pt-2">
-                              <Button variant="outline" className="flex-1" onClick={() => navigate(`/credit-products/loc/${loc.id}`)}>
+                              <Button variant="outline" className="flex-1" onClick={() => navigate(generatePath(ROUTES.LINE_OF_CREDIT_DETAILS, { id: loc.id }))}>
                                 {t('accounts.viewDetails')}
                               </Button>
-                              <Button className="flex-1" onClick={() => navigate('/line-of-credit/pay')}>
+                              <Button className="flex-1" onClick={() => navigate(ROUTES.LINE_OF_CREDIT_PAYMENT)}>
                                 {t('accountsHub.pay')}
                               </Button>
                             </div>
@@ -204,10 +202,10 @@ function AccountsHubPage() {
                               </div>
                             </div>
                             <div className="flex gap-2 pt-2">
-                              <Button variant="outline" className="flex-1" onClick={() => navigate(`/credit-products/mortgage/${mortgage.id}`)}>
+                              <Button variant="outline" className="flex-1" onClick={() => navigate(generatePath(ROUTES.MORTGAGE_DETAILS, { id: mortgage.id }))}>
                                 {t('accounts.viewDetails')}
                               </Button>
-                              <Button className="flex-1" onClick={() => navigate('/mortgages/pay')}>
+                              <Button className="flex-1" onClick={() => navigate(ROUTES.MORTGAGE_PAYMENT)}>
                                 {t('accountsHub.pay')}
                               </Button>
                             </div>
@@ -236,7 +234,7 @@ function AccountsHubPage() {
                     </div>
                     <Button 
                       className="bg-white text-slate-900 hover:bg-slate-100 whitespace-nowrap flex-shrink-0"
-                      onClick={() => navigate('/investing')}
+                      onClick={() => navigate(ROUTES.INVESTING_PRODUCTS)}
                     >
                       {t('accountsHub.viewInvesting')}
                       <ArrowRight className="w-4 h-4 ml-2" />
@@ -249,7 +247,6 @@ function AccountsHubPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
 
       <DepositModal 

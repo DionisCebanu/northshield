@@ -1,10 +1,12 @@
+import { DEFAULT_FILTERS, filterTransactions } from '@/lib/filterTransactions.js';
+import { useLocalStorage } from '@/hooks/useLocalStorage.js';
+import { ROUTES } from '@/routes/paths.js';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
+import { useSafeBack } from '@/routes/useSafeBack.js';
 import { Helmet } from 'react-helmet';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import TransactionItem from '@/components/TransactionItem.jsx';
 import TransactionDetailsModal from '@/components/TransactionDetailsModal.jsx';
 import DirectDepositCard from '@/components/DirectDepositCard.jsx';
@@ -21,6 +23,7 @@ import { useTranslation } from '@/hooks/useTranslation.js';
 function AccountDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const goBack = useSafeBack(ROUTES.ACCOUNTS_HUB);
   const { accounts } = useAccounts();
   const { getTransactions } = useTransfers();
   const { t } = useTranslation();
@@ -29,8 +32,11 @@ function AccountDetailsPage() {
   const [selectedTransaction, setSelectedTransaction] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
-  const [filteredTransactions, setFilteredTransactions] = useState([]);
+  const [savedFilters, setSavedFilters] = useLocalStorage('northshield_tx_filters', DEFAULT_FILTERS);
 
+  const allTransactions = getTransactions();
+  const accountTransactions = useMemo(() => allTransactions.filter(t => t.accountId === id), [allTransactions, id]);
+  const filteredTransactions = useMemo(() => filterTransactions(accountTransactions, savedFilters), [accountTransactions, savedFilters]);
   const account = accounts.find(acc => acc.id === id);
 
   if (!account) {
@@ -39,27 +45,20 @@ function AccountDetailsPage() {
         <Helmet>
           <title>{t('accounts.notFound')} - NorthShield Bank</title>
         </Helmet>
-        <div className="min-h-screen flex flex-col bg-background">
-          <Header />
+        <div className="flex-1 flex flex-col bg-background">
+
           <main className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <h1 className="text-2xl font-bold mb-4">{t('accounts.notFound')}</h1>
-              <Button onClick={() => navigate('/')}>{t('accounts.returnToDashboard')}</Button>
+              <Button onClick={() => navigate(ROUTES.DASHBOARD)}>{t('accounts.returnToDashboard')}</Button>
             </div>
           </main>
-          <Footer />
+
         </div>
       </>
     );
   }
 
-  const allTransactions = getTransactions();
-  const accountTransactions = allTransactions.filter(t => t.accountId === id);
-
-  // Initialize filteredTransactions if empty
-  if (filteredTransactions.length === 0 && accountTransactions.length > 0) {
-    setFilteredTransactions(accountTransactions);
-  }
 
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat('en-CA', {
@@ -80,8 +79,7 @@ function AccountDetailsPage() {
         <meta name="description" content={`View transactions and manage your ${account.accountType} account`} />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -93,7 +91,7 @@ function AccountDetailsPage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate(-1)}
+                onClick={() => goBack()}
                 className="mb-4 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -160,8 +158,8 @@ function AccountDetailsPage() {
                 </div>
                 
                 <TransactionFilter 
-                  transactions={accountTransactions} 
-                  onFilter={setFilteredTransactions} 
+                  savedFilters={savedFilters}
+                  setSavedFilters={setSavedFilters} 
                 />
 
                 <div className="mb-4 text-sm text-muted-foreground">
@@ -195,7 +193,6 @@ function AccountDetailsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
 
       <TransactionDetailsModal

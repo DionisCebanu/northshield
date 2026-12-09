@@ -1,3 +1,4 @@
+import { ROUTES } from '@/routes/paths.js';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Shield } from 'lucide-react';
@@ -18,10 +19,10 @@ function Footer() {
           </div>
 
           <div className="flex items-center gap-6 text-sm">
-            <Link to="/privacy" className="hover:underline transition-all duration-200">
+            <Link to={ROUTES.PRIVACY} className="hover:underline transition-all duration-200">
               {t('nav.privacy')}
             </Link>
-            <Link to="/terms" className="hover:underline transition-all duration-200">
+            <Link to={ROUTES.TERMS} className="hover:underline transition-all duration-200">
               {t('nav.terms')}
             </Link>
           </div>

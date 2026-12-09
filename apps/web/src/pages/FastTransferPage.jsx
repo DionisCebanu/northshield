@@ -1,9 +1,8 @@
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import TransferCard from '@/components/TransferCard.jsx';
 import TransferSummaryCard from '@/components/TransferSummaryCard.jsx';
 import { Card, CardContent } from '@/components/ui/card';
@@ -47,8 +46,7 @@ function FastTransferPage() {
         <meta name="description" content="Send and request money instantly with FastTransfer" />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -103,7 +101,7 @@ function FastTransferPage() {
                 <Button 
                   variant="outline" 
                   className="h-24 flex flex-col gap-2 hover:border-primary hover:text-primary transition-all duration-200"
-                  onClick={() => navigate('/fasttransfer/send')}
+                  onClick={() => navigate(ROUTES.SEND_MONEY)}
                 >
                   <Send className="w-6 h-6" />
                   <span>{t('fastTransfer.sendMoney')}</span>
@@ -111,7 +109,7 @@ function FastTransferPage() {
                 <Button 
                   variant="outline" 
                   className="h-24 flex flex-col gap-2 hover:border-primary hover:text-primary transition-all duration-200"
-                  onClick={() => navigate('/fasttransfer/request')}
+                  onClick={() => navigate(ROUTES.REQUEST_MONEY)}
                 >
                   <Download className="w-6 h-6" />
                   <span>{t('fastTransfer.requestMoney')}</span>
@@ -119,7 +117,7 @@ function FastTransferPage() {
                 <Button 
                   variant="outline" 
                   className="h-24 flex flex-col gap-2 hover:border-primary hover:text-primary transition-all duration-200"
-                  onClick={() => navigate('/fasttransfer/recipients')}
+                  onClick={() => navigate(ROUTES.RECIPIENTS)}
                 >
                   <Users className="w-6 h-6" />
                   <span>{t('fastTransfer.recipients')}</span>
@@ -127,7 +125,7 @@ function FastTransferPage() {
                 <Button 
                   variant="outline" 
                   className="h-24 flex flex-col gap-2 hover:border-primary hover:text-primary transition-all duration-200"
-                  onClick={() => navigate('/fasttransfer/history')}
+                  onClick={() => navigate(ROUTES.HISTORY)}
                 >
                   <History className="w-6 h-6" />
                   <span>{t('fastTransfer.history')}</span>
@@ -152,7 +150,7 @@ function FastTransferPage() {
                     </div>
                     <Button 
                       className="bg-white text-slate-900 hover:bg-slate-100 whitespace-nowrap flex-shrink-0"
-                      onClick={() => navigate('/fasttransfer/global')}
+                      onClick={() => navigate(ROUTES.GLOBAL_TRANSFER)}
                     >
                       {t('fastTransfer.sendGlobally')}
                       <ArrowRight className="w-4 h-4 ml-2" />
@@ -166,7 +164,7 @@ function FastTransferPage() {
                 <motion.div variants={itemVariants}>
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="text-xl font-semibold">{t('fastTransfer.recentLocal')}</h2>
-                    <Button variant="ghost" size="sm" onClick={() => navigate('/fasttransfer/history')}>
+                    <Button variant="ghost" size="sm" onClick={() => navigate(ROUTES.HISTORY)}>
                       {t('fastTransfer.viewAll')}
                     </Button>
                   </div>
@@ -179,7 +177,7 @@ function FastTransferPage() {
                             <TransferCard 
                               key={transfer.id} 
                               transfer={transfer} 
-                              onClick={() => navigate(`/fasttransfer/transfer/${transfer.id}`)}
+                              onClick={() => navigate(generatePath(ROUTES.TRANSFER_DETAILS, { id: transfer.id }))}
                             />
                           ))}
                         </div>
@@ -199,7 +197,7 @@ function FastTransferPage() {
                 <motion.div variants={itemVariants}>
                   <div className="flex items-center justify-between mb-4">
                     <h2 className="text-xl font-semibold">{t('fastTransfer.recentGlobal')}</h2>
-                    <Button variant="ghost" size="sm" onClick={() => navigate('/fasttransfer/global/history')}>
+                    <Button variant="ghost" size="sm" onClick={() => navigate(ROUTES.GLOBAL_TRANSFER_HISTORY)}>
                       {t('fastTransfer.viewAll')}
                     </Button>
                   </div>
@@ -212,7 +210,7 @@ function FastTransferPage() {
                             <TransferSummaryCard 
                               key={transfer.id} 
                               transfer={transfer} 
-                              onClick={() => navigate(`/fasttransfer/global/transfer/${transfer.id}`)}
+                              onClick={() => navigate(generatePath(ROUTES.GLOBAL_TRANSFER_DETAILS, { id: transfer.id }))}
                             />
                           ))}
                         </div>
@@ -233,7 +231,6 @@ function FastTransferPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

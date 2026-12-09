@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import { ROUTES } from '@/routes/paths.js';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,13 +14,8 @@ import { accounts } from '@/data/mockData.js';
 
 function BankAccountTransferPage() {
   const navigate = useNavigate();
-  const { selectedCountry, setTransferFormData } = useGlobalTransfer();
+  const { selectedCountry, selectedTransferMethod, setTransferFormData } = useGlobalTransfer();
 
-  useEffect(() => {
-    if (!selectedCountry) {
-      navigate('/fasttransfer/global/new');
-    }
-  }, [selectedCountry, navigate]);
 
   const [formData, setFormData] = useState({
     recipientName: '',
@@ -70,11 +64,12 @@ function BankAccountTransferPage() {
         sourceAccount,
         estimatedDelivery: '1-3 business days'
       });
-      navigate('/fasttransfer/global/confirm');
+      navigate(ROUTES.TRANSFER_CONFIRMATION);
     }
   };
 
-  if (!selectedCountry) return null;
+  if (!selectedCountry) return <Navigate to={ROUTES.COUNTRY_SELECTION} replace />;
+  if (selectedTransferMethod !== 'bankAccount') return <Navigate to={ROUTES.TRANSFER_METHOD} replace />;
 
   const isIBANCountry = ['EUR', 'GBP'].includes(selectedCountry.currency);
 
@@ -84,14 +79,13 @@ function BankAccountTransferPage() {
         <title>Bank Account Details - Global Transfer</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
             <Button
               variant="ghost"
-              onClick={() => navigate('/fasttransfer/global/method')}
+              onClick={() => navigate(ROUTES.TRANSFER_METHOD)}
               className="mb-6 transition-all duration-200 active:scale-[0.98]"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -219,7 +213,7 @@ function BankAccountTransferPage() {
                   </div>
 
                   <div className="flex gap-3 pt-4">
-                    <Button type="button" variant="outline" className="flex-1" onClick={() => navigate('/fasttransfer/global/method')}>
+                    <Button type="button" variant="outline" className="flex-1" onClick={() => navigate(ROUTES.TRANSFER_METHOD)}>
                       Cancel
                     </Button>
                     <Button type="submit" className="flex-1">
@@ -232,7 +226,6 @@ function BankAccountTransferPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

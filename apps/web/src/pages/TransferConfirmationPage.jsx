@@ -1,9 +1,8 @@
-import React, { useEffect } from 'react';
+import { ROUTES } from '@/routes/paths.js';
+import React from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import MaskedCardDisplay from '@/components/MaskedCardDisplay.jsx';
 import MaskedAccountDisplay from '@/components/MaskedAccountDisplay.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -19,13 +18,8 @@ function TransferConfirmationPage() {
   
   const { country, method, formData } = getCurrentTransfer();
 
-  useEffect(() => {
-    if (!country || !method || !formData) {
-      navigate('/fasttransfer/global');
-    }
-  }, [country, method, formData, navigate]);
 
-  if (!country || !method || !formData) return null;
+  if (!country || !method || !formData) return <Navigate to={ROUTES.GLOBAL_TRANSFER} replace />;
 
   const formatCurrency = (amount, currency) => {
     return new Intl.NumberFormat('en-CA', {
@@ -57,14 +51,14 @@ function TransferConfirmationPage() {
 
     toast.success(`Global transfer to ${formData.recipientName} initiated`);
     clearGlobalTransferState();
-    navigate('/fasttransfer/global');
+    navigate(ROUTES.GLOBAL_TRANSFER);
   };
 
   const handleEdit = () => {
     if (method === 'bankAccount') {
-      navigate('/fasttransfer/global/bank-account');
+      navigate(ROUTES.BANK_ACCOUNT_TRANSFER);
     } else {
-      navigate('/fasttransfer/global/visa-direct');
+      navigate(ROUTES.VISA_DIRECT_TRANSFER);
     }
   };
 
@@ -74,8 +68,7 @@ function TransferConfirmationPage() {
         <title>Review Transfer - Global Transfer</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -178,7 +171,6 @@ function TransferConfirmationPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

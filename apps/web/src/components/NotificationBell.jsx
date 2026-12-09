@@ -1,5 +1,6 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Bell, AlertTriangle, Tag, Calendar, CheckCircle2, Info } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Button } from '@/components/ui/button';
@@ -8,6 +9,9 @@ import { useNotifications } from '@/contexts/NotificationContext.jsx';
 import { useTranslation } from '@/hooks/useTranslation.js';
 
 export default function NotificationBell() {
+  const { key } = useLocation();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [key]);
   const { notifications, unreadCount, markAsRead, markAllAsRead, clearAll } = useNotifications();
   const { t } = useTranslation();
 
@@ -27,7 +31,7 @@ export default function NotificationBell() {
   };
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" className="relative rounded-full transition-all duration-200 active:scale-[0.98]">
           <Bell className="w-5 h-5" />

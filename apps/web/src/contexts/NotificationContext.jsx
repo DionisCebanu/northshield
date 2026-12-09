@@ -1,5 +1,5 @@
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext } from 'react';
 import { useLocalStorage } from '@/hooks/useLocalStorage.js';
 
 const NotificationContext = createContext();
@@ -56,12 +56,7 @@ const mockNotifications = [
 ];
 
 export function NotificationProvider({ children }) {
-  const [storedNotifications, setStoredNotifications] = useLocalStorage('northshield_notifications', mockNotifications);
-  const [notifications, setNotifications] = useState(storedNotifications);
-
-  useEffect(() => {
-    setStoredNotifications(notifications);
-  }, [notifications, setStoredNotifications]);
+  const [notifications, setNotifications] = useLocalStorage('northshield_notifications', mockNotifications);
 
   const unreadCount = notifications.filter(n => !n.read).length;
 

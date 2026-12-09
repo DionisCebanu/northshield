@@ -1,9 +1,8 @@
+import { ROUTES } from '@/routes/paths.js';
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -37,8 +36,7 @@ function ProfilePage() {
         <title>{t('profile.title')} - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -74,7 +72,7 @@ function ProfilePage() {
                     <div className="divide-y divide-border">
                       <div 
                         className="p-4 sm:p-6 flex items-center justify-between hover:bg-muted/50 cursor-pointer transition-colors"
-                        onClick={() => navigate('/profile/edit-address')}
+                        onClick={() => navigate(ROUTES.EDIT_ADDRESS)}
                       >
                         <div className="flex items-start gap-4">
                           <MapPin className="w-5 h-5 text-muted-foreground mt-0.5" />
@@ -88,7 +86,7 @@ function ProfilePage() {
 
                       <div 
                         className="p-4 sm:p-6 flex items-center justify-between hover:bg-muted/50 cursor-pointer transition-colors"
-                        onClick={() => navigate('/profile/edit-phone')}
+                        onClick={() => navigate(ROUTES.EDIT_PHONE)}
                       >
                         <div className="flex items-start gap-4">
                           <Phone className="w-5 h-5 text-muted-foreground mt-0.5" />
@@ -102,7 +100,7 @@ function ProfilePage() {
 
                       <div 
                         className="p-4 sm:p-6 flex items-center justify-between hover:bg-muted/50 cursor-pointer transition-colors"
-                        onClick={() => navigate('/profile/edit-email')}
+                        onClick={() => navigate(ROUTES.EDIT_EMAIL)}
                       >
                         <div className="flex items-start gap-4">
                           <Mail className="w-5 h-5 text-muted-foreground mt-0.5" />
@@ -121,7 +119,7 @@ function ProfilePage() {
               <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Card 
                   className="ft-card-hover cursor-pointer"
-                  onClick={() => navigate('/profile/settings')}
+                  onClick={() => navigate(ROUTES.SETTINGS)}
                 >
                   <CardContent className="p-6 flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center">
@@ -136,7 +134,7 @@ function ProfilePage() {
 
                 <Card 
                   className="ft-card-hover cursor-pointer"
-                  onClick={() => navigate('/profile/contact-us')}
+                  onClick={() => navigate(ROUTES.CONTACT_US)}
                 >
                   <CardContent className="p-6 flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center">
@@ -154,7 +152,6 @@ function ProfilePage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

@@ -1,9 +1,8 @@
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import TransferSummaryCard from '@/components/TransferSummaryCard.jsx';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -24,8 +23,7 @@ function GlobalTransferHistoryPage() {
         <title>Global Transfer History - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -37,7 +35,7 @@ function GlobalTransferHistoryPage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate('/fasttransfer/global')}
+                onClick={() => navigate(ROUTES.GLOBAL_TRANSFER)}
                 className="mb-2 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -71,7 +69,7 @@ function GlobalTransferHistoryPage() {
                         <TransferSummaryCard 
                           key={transfer.id} 
                           transfer={transfer} 
-                          onClick={() => navigate(`/fasttransfer/global/transfer/${transfer.id}`)}
+                          onClick={() => navigate(generatePath(ROUTES.GLOBAL_TRANSFER_DETAILS, { id: transfer.id }))}
                         />
                       ))}
                     </div>
@@ -94,7 +92,6 @@ function GlobalTransferHistoryPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

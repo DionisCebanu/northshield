@@ -1,9 +1,8 @@
-import React, { useEffect } from 'react';
+import { ROUTES } from '@/routes/paths.js';
+import React from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import TransferMethodCard from '@/components/TransferMethodCard.jsx';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Building2, CreditCard } from 'lucide-react';
@@ -13,22 +12,17 @@ function TransferMethodPage() {
   const navigate = useNavigate();
   const { selectedCountry, setSelectedTransferMethod } = useGlobalTransfer();
 
-  useEffect(() => {
-    if (!selectedCountry) {
-      navigate('/fasttransfer/global/new');
-    }
-  }, [selectedCountry, navigate]);
 
   const handleSelectMethod = (method) => {
     setSelectedTransferMethod(method);
     if (method === 'bankAccount') {
-      navigate('/fasttransfer/global/bank-account');
+      navigate(ROUTES.BANK_ACCOUNT_TRANSFER);
     } else {
-      navigate('/fasttransfer/global/visa-direct');
+      navigate(ROUTES.VISA_DIRECT_TRANSFER);
     }
   };
 
-  if (!selectedCountry) return null;
+  if (!selectedCountry) return <Navigate to={ROUTES.COUNTRY_SELECTION} replace />;
 
   return (
     <>
@@ -36,14 +30,13 @@ function TransferMethodPage() {
         <title>Transfer Method - Global Transfer</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
             <Button
               variant="ghost"
-              onClick={() => navigate('/fasttransfer/global/new')}
+              onClick={() => navigate(ROUTES.COUNTRY_SELECTION)}
               className="mb-6 transition-all duration-200 active:scale-[0.98]"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -84,7 +77,6 @@ function TransferMethodPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

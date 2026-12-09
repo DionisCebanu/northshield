@@ -1,9 +1,8 @@
+import { ROUTES } from '@/routes/paths.js';
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import PaymentDetailsCard from '@/components/PaymentDetailsCard.jsx';
 import ConfirmationModal from '@/components/ConfirmationModal.jsx';
 import { Button } from '@/components/ui/button';
@@ -27,7 +26,7 @@ function BillPaymentDetailsPage() {
       setPayment(found);
     } else {
       toast.error('Payment not found');
-      navigate('/payments/history');
+      navigate(ROUTES.BILL_PAYMENT_HISTORY, { replace: true });
     }
   }, [paymentId, getPaymentById, navigate]);
 
@@ -38,7 +37,7 @@ function BillPaymentDetailsPage() {
     setPayment(prev => ({ ...prev, status: 'Cancelled' }));
   };
 
-  if (!payment) return null;
+  if (!payment) return <main className="flex-1 p-8 text-center" role="status">Loading… / Chargement…</main>;
 
   const isPending = payment.status === 'Pending';
 
@@ -48,8 +47,7 @@ function BillPaymentDetailsPage() {
         <title>{t('billPayments.paymentDetails')} - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -61,7 +59,7 @@ function BillPaymentDetailsPage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate('/payments/history')}
+                onClick={() => navigate(ROUTES.BILL_PAYMENT_HISTORY)}
                 className="mb-2 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -90,7 +88,6 @@ function BillPaymentDetailsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
 
       <ConfirmationModal

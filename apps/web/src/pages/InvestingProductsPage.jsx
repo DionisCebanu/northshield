@@ -1,9 +1,8 @@
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import InvestingProductCard from '@/components/InvestingProductCard.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { TrendingUp } from 'lucide-react';
@@ -49,8 +48,7 @@ function InvestingProductsPage() {
         <meta name="description" content="Manage your investment portfolio including TFSA, RRSP, and Direct Investing accounts" />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -104,7 +102,7 @@ function InvestingProductsPage() {
                     <InvestingProductCard
                       key={product.id}
                       product={product}
-                      onClick={() => navigate(`/investing/${product.id}`)}
+                      onClick={() => navigate(generatePath(ROUTES.INVESTING_PRODUCT_DETAILS, { id: product.id }))}
                     />
                   ))}
                 </div>
@@ -113,7 +111,6 @@ function InvestingProductsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

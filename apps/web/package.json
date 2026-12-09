@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite --host :: --port 3000",
     "build": "vite build",
-    "start": "vite preview --outDir ../../dist/apps/web --host :: --port 3000",
+    "start": "vite preview --host :: --port 3000",
     "lint": "eslint . --quiet",
-    "lint:warn": "eslint ."
+    "lint:warn": "eslint .",
+    "test:routing": "node --test tests/routing.test.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

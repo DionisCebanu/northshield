@@ -1,9 +1,8 @@
+import { generatePath, useNavigate, useLocation, Navigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
@@ -20,8 +19,7 @@ function TransferSuccessPage() {
   const transfer = location.state?.transfer;
 
   if (!transfer) {
-    navigate('/transfer');
-    return null;
+    return <Navigate to={ROUTES.TRANSFER} replace />;
   }
 
   const sourceAccount = accounts.find(a => a.id === transfer.fromAccountId);
@@ -51,8 +49,7 @@ function TransferSuccessPage() {
         <title>{t('transfer.successTitle')} - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
@@ -119,10 +116,10 @@ function TransferSuccessPage() {
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-3 pt-6">
-                    <Button variant="outline" className="flex-1" onClick={() => navigate('/')}>
+                    <Button variant="outline" className="flex-1" onClick={() => navigate(ROUTES.DASHBOARD)}>
                       {t('transfer.backToAccounts')}
                     </Button>
-                    <Button className="flex-1" onClick={() => navigate(`/account/${transfer.fromAccountId}`)}>
+                    <Button className="flex-1" onClick={() => navigate(generatePath(ROUTES.ACCOUNT_DETAILS, { id: transfer.fromAccountId }))}>
                       {t('transfer.viewHistory')}
                     </Button>
                   </div>
@@ -132,7 +129,6 @@ function TransferSuccessPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

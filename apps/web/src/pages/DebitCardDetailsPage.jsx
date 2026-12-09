@@ -1,10 +1,9 @@
+import { generatePath, useParams, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Helmet } from 'react-helmet';
-import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import CardDisplay from '@/components/CardDisplay.jsx';
 import AccountCard from '@/components/AccountCard.jsx';
 import CardStatusBadge from '@/components/CardStatusBadge.jsx';
@@ -12,7 +11,8 @@ import CardLockButton from '@/components/CardLockButton.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
-import { debitCards, accounts } from '@/data/mockData.js';
+import { debitCards } from '@/data/mockData.js';
+import { useAccounts } from '@/hooks/useAccounts.js';
 import { useTranslation } from '@/hooks/useTranslation.js';
 import { useCardStatus } from '@/hooks/useCardStatus.js';
 
@@ -23,7 +23,8 @@ function DebitCardDetailsPage() {
   const { getCardStatus } = useCardStatus();
   
   const card = debitCards.find(c => c.id === id);
-  const [currentStatus, setCurrentStatus] = useState(card ? getCardStatus(card.id, card.status) : 'Active');
+  const currentStatus = card ? getCardStatus(card.id, card.status) : 'Active';
+  const { accounts } = useAccounts();
 
   if (!card) {
     return (
@@ -31,15 +32,15 @@ function DebitCardDetailsPage() {
         <Helmet>
           <title>{t('cards.notFound')} - NorthShield Bank</title>
         </Helmet>
-        <div className="min-h-screen flex flex-col bg-background">
-          <Header />
+        <div className="flex-1 flex flex-col bg-background">
+
           <main className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <h1 className="text-2xl font-bold mb-4">{t('cards.notFound')}</h1>
-              <Button onClick={() => navigate('/')}>{t('accounts.returnToDashboard')}</Button>
+              <Button onClick={() => navigate(ROUTES.DASHBOARD)}>{t('accounts.returnToDashboard')}</Button>
             </div>
           </main>
-          <Footer />
+
         </div>
       </>
     );
@@ -54,8 +55,7 @@ function DebitCardDetailsPage() {
         <meta name="description" content={`Manage your ${card.cardType} debit card and view linked accounts`} />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -67,7 +67,7 @@ function DebitCardDetailsPage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate('/')}
+                onClick={() => navigate(ROUTES.DASHBOARD)}
                 className="mb-4 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -123,7 +123,7 @@ function DebitCardDetailsPage() {
                   <div className="max-w-md">
                     <AccountCard
                       account={linkedAccount}
-                      onClick={() => navigate(`/account/${linkedAccount.id}`)}
+                      onClick={() => navigate(generatePath(ROUTES.ACCOUNT_DETAILS, { id: linkedAccount.id }))}
                     />
                   </div>
                 </div>
@@ -137,7 +137,6 @@ function DebitCardDetailsPage() {
                   <CardLockButton 
                     cardId={card.id} 
                     initialStatus={card.status} 
-                    onStatusChange={setCurrentStatus} 
                   />
                 </CardContent>
               </Card>
@@ -145,7 +144,6 @@ function DebitCardDetailsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

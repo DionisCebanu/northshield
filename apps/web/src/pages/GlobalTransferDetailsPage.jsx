@@ -1,9 +1,9 @@
+import { ROUTES } from '@/routes/paths.js';
 import React, { useState, useEffect } from 'react';
+import { useSafeBack } from '@/routes/useSafeBack.js';
 import { Helmet } from 'react-helmet';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import StatusBadge from '@/components/StatusBadge.jsx';
 import MaskedCardDisplay from '@/components/MaskedCardDisplay.jsx';
 import MaskedAccountDisplay from '@/components/MaskedAccountDisplay.jsx';
@@ -19,6 +19,7 @@ import { accounts } from '@/data/mockData.js';
 function GlobalTransferDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const goBack = useSafeBack(ROUTES.GLOBAL_TRANSFER_HISTORY);
   const { getTransferById, updateTransferStatus } = useGlobalTransfer();
   
   const [transfer, setTransfer] = useState(null);
@@ -30,7 +31,7 @@ function GlobalTransferDetailsPage() {
       setTransfer(found);
     } else {
       toast.error('Transfer not found');
-      navigate('/fasttransfer/global/history');
+      navigate(ROUTES.GLOBAL_TRANSFER_HISTORY, { replace: true });
     }
   }, [id, getTransferById, navigate]);
 
@@ -59,7 +60,7 @@ function GlobalTransferDetailsPage() {
     setTransfer(prev => ({ ...prev, status: 'Cancelled' }));
   };
 
-  if (!transfer) return null;
+  if (!transfer) return <main className="flex-1 p-8 text-center" role="status">Loading… / Chargement…</main>;
 
   const isPending = transfer.status === 'Pending';
   const sourceAccount = accounts.find(a => a.id === transfer.sourceAccountId);
@@ -70,8 +71,7 @@ function GlobalTransferDetailsPage() {
         <title>Transfer Details - Global Transfer</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -83,7 +83,7 @@ function GlobalTransferDetailsPage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate(-1)}
+                onClick={() => goBack()}
                 className="mb-2 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -195,7 +195,6 @@ function GlobalTransferDetailsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
 
       <ConfirmationModal

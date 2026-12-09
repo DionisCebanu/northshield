@@ -1,11 +1,11 @@
+import { ROUTES } from '@/routes/paths.js';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { useSafeBack } from '@/routes/useSafeBack.js';
 import { Helmet } from 'react-helmet';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { QrCode, Camera, Smartphone, ArrowLeft } from 'lucide-react';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/hooks/useTranslation.js';
@@ -14,6 +14,7 @@ import { useAccounts } from '@/hooks/useAccounts.js';
 function DepositPage() {
   const { accountId } = useParams();
   const navigate = useNavigate();
+  const goBack = useSafeBack(ROUTES.DASHBOARD);
   const { t } = useTranslation();
   const { accounts } = useAccounts();
   
@@ -56,7 +57,7 @@ function DepositPage() {
 
   const handleClose = () => {
     stopCamera();
-    navigate(-1);
+    goBack();
   };
 
   // Cleanup camera on unmount
@@ -75,8 +76,7 @@ function DepositPage() {
         <meta name="description" content="Deposit a cheque using your mobile device." />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -154,7 +154,6 @@ function DepositPage() {
           </motion.div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

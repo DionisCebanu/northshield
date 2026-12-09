@@ -1,9 +1,8 @@
+import { ROUTES } from '@/routes/paths.js';
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
@@ -17,7 +16,7 @@ function SecurityPage() {
   const navigate = useNavigate();
   const { profile, updateTwoStepAuth } = useCustomerProfile();
   const { twoStepAuth } = profile.preferences;
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
 
   const handleToggle2FA = (checked) => {
     updateTwoStepAuth({ enabled: checked });
@@ -50,14 +49,13 @@ function SecurityPage() {
         <title>{t('security.title')} - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
             <Button
               variant="ghost"
-              onClick={() => navigate('/profile/settings')}
+              onClick={() => navigate(ROUTES.SETTINGS)}
               className="mb-6 transition-all duration-200 active:scale-[0.98]"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -155,7 +153,7 @@ function SecurityPage() {
                               <div className="text-sm text-muted-foreground">{device.location} • {device.lastActive}</div>
                             </div>
                           </div>
-                          <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive hover:bg-destructive/10">
+                          <Button type="button" disabled title={language === 'fr' ? 'Appareil fictif' : 'Demo device; no live device management'} variant="ghost" size="sm" className="text-destructive hover:text-destructive hover:bg-destructive/10">
                             {t('security.remove')}
                           </Button>
                         </div>
@@ -189,7 +187,6 @@ function SecurityPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

@@ -1,5 +1,6 @@
+import { ROUTES } from '@/routes/paths.js';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, Receipt, Wallet, ArrowRightLeft, User } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation.js';
@@ -10,13 +11,15 @@ function MobileBottomNav() {
   const location = useLocation();
   const { t } = useTranslation();
   const [isTransferOpen, setIsTransferOpen] = useState(false);
+  const closeTransfer = useCallback(() => setIsTransferOpen(false), []);
+  useEffect(closeTransfer, [location.key, closeTransfer]);
 
   const navItems = [
-    { path: '/', label: t('nav.home'), icon: Home },
-    { path: '/payments', label: t('nav.payments'), icon: Receipt },
-    { path: '/accounts', label: t('nav.accounts'), icon: Wallet },
+    { path: ROUTES.DASHBOARD, label: t('nav.home'), icon: Home },
+    { path: ROUTES.BILL_PAYMENTS, label: t('nav.payments'), icon: Receipt },
+    { path: ROUTES.ACCOUNTS_HUB, label: t('nav.accounts'), icon: Wallet },
     { id: 'transfer', label: t('navigation.transfer'), icon: ArrowRightLeft, isAction: true },
-    { path: '/profile', label: t('nav.profile'), icon: User }
+    { path: ROUTES.PROFILE, label: t('nav.profile'), icon: User }
   ];
 
   const isActive = (item) => {
@@ -74,7 +77,7 @@ function MobileBottomNav() {
           })}
         </nav>
       </div>
-      <TransferMenu isOpen={isTransferOpen} onClose={() => setIsTransferOpen(false)} />
+      <TransferMenu isOpen={isTransferOpen} onClose={closeTransfer} />
     </>
   );
 }

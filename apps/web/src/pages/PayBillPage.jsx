@@ -1,9 +1,8 @@
+import { generatePath, useParams, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
-import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import AccountSelector from '@/components/AccountSelector.jsx';
 import PaymentAmountInput from '@/components/PaymentAmountInput.jsx';
 import PaymentConfirmationCard from '@/components/PaymentConfirmationCard.jsx';
@@ -41,13 +40,13 @@ function PayBillPage() {
     if (foundPayee) {
       if (foundPayee.status !== 'Active') {
         toast.error('Cannot pay a stopped payee');
-        navigate('/payments');
+        navigate(ROUTES.BILL_PAYMENTS, { replace: true });
       } else {
         setPayee(foundPayee);
       }
     } else {
       toast.error('Payee not found');
-      navigate('/payments');
+      navigate(ROUTES.BILL_PAYMENTS, { replace: true });
     }
   }, [payeeId, getPayee, navigate]);
 
@@ -88,7 +87,7 @@ function PayBillPage() {
     if (step > 1) {
       setStep(prev => prev - 1);
     } else {
-      navigate('/payments');
+      navigate(ROUTES.BILL_PAYMENTS);
     }
   };
 
@@ -119,7 +118,7 @@ function PayBillPage() {
     toast.success(t('billPayments.paymentSuccess'));
   };
 
-  if (!payee) return null;
+  if (!payee) return <main className="flex-1 p-8 text-center" role="status">Loading… / Chargement…</main>;
 
   return (
     <>
@@ -127,8 +126,7 @@ function PayBillPage() {
         <title>{t('billPayments.payBill')} - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -238,10 +236,10 @@ function PayBillPage() {
                     </div>
 
                     <div className="flex flex-col sm:flex-row gap-3 pt-4">
-                      <Button variant="outline" className="flex-1" onClick={() => navigate('/payments')}>
+                      <Button variant="outline" className="flex-1" onClick={() => navigate(ROUTES.BILL_PAYMENTS)}>
                         {t('billPayments.backToPayments')}
                       </Button>
-                      <Button className="flex-1" onClick={() => navigate(`/payments/payment/${paymentResult.id}`)}>
+                      <Button className="flex-1" onClick={() => navigate(generatePath(ROUTES.BILL_PAYMENT_DETAILS, { paymentId: paymentResult.id }))}>
                         {t('billPayments.viewHistory')}
                       </Button>
                     </div>
@@ -252,7 +250,6 @@ function PayBillPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

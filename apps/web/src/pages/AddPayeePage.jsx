@@ -1,9 +1,8 @@
+import { ROUTES } from '@/routes/paths.js';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -60,7 +59,7 @@ function AddPayeePage() {
     });
 
     toast.success('Payee added successfully');
-    navigate('/payments');
+    navigate(ROUTES.BILL_PAYMENTS);
   };
 
   return (
@@ -70,8 +69,7 @@ function AddPayeePage() {
         <meta name="description" content="Add a new bill payee to your account" />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -83,7 +81,7 @@ function AddPayeePage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate('/payments')}
+                onClick={() => navigate(ROUTES.BILL_PAYMENTS)}
                 className="mb-2 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -206,7 +204,7 @@ function AddPayeePage() {
                           type="button" 
                           variant="outline" 
                           className="flex-1"
-                          onClick={() => navigate('/payments')}
+                          onClick={() => navigate(ROUTES.BILL_PAYMENTS)}
                         >
                           Cancel
                         </Button>
@@ -222,7 +220,6 @@ function AddPayeePage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

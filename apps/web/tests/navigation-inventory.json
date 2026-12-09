@@ -1,0 +1,1651 @@
+{
+  "nav": [
+    [
+      "src/components/Footer.jsx:22",
+      "ROUTES.PRIVACY"
+    ],
+    [
+      "src/components/Footer.jsx:25",
+      "ROUTES.TERMS"
+    ],
+    [
+      "src/components/Header.jsx:32",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/components/Header.jsx:40",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/components/Header.jsx:43",
+      "ROUTES.ACCOUNTS_HUB"
+    ],
+    [
+      "src/components/Header.jsx:71",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/components/Header.jsx:74",
+      "ROUTES.INVESTING_PRODUCTS"
+    ],
+    [
+      "src/components/Header.jsx:77",
+      "ROUTES.CREDIT_PRODUCTS"
+    ],
+    [
+      "src/components/Header.jsx:90",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/components/MobileBottomNav.jsx:64",
+      "item.path"
+    ],
+    [
+      "src/components/TransferMenu.jsx:60",
+      "path"
+    ],
+    [
+      "src/pages/AccountDetailsPage.jsx:26",
+      "ROUTES.ACCOUNTS_HUB"
+    ],
+    [
+      "src/pages/AccountDetailsPage.jsx:53",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:86",
+      "generatePath(ROUTES.ACCOUNT_DETAILS, { id: account.id })"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:118",
+      "generatePath(ROUTES.ACCOUNT_DETAILS, { id: account.id })"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:157",
+      "generatePath(ROUTES.LINE_OF_CREDIT_DETAILS, { id: loc.id })"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:160",
+      "ROUTES.LINE_OF_CREDIT_PAYMENT"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:205",
+      "generatePath(ROUTES.MORTGAGE_DETAILS, { id: mortgage.id })"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:208",
+      "ROUTES.MORTGAGE_PAYMENT"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:237",
+      "ROUTES.INVESTING_PRODUCTS"
+    ],
+    [
+      "src/pages/AddPayeePage.jsx:62",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/AddPayeePage.jsx:84",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/AddPayeePage.jsx:207",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/BankAccountTransferPage.jsx:67",
+      "ROUTES.TRANSFER_CONFIRMATION"
+    ],
+    [
+      "src/pages/BankAccountTransferPage.jsx:71",
+      "ROUTES.COUNTRY_SELECTION"
+    ],
+    [
+      "src/pages/BankAccountTransferPage.jsx:72",
+      "ROUTES.TRANSFER_METHOD"
+    ],
+    [
+      "src/pages/BankAccountTransferPage.jsx:88",
+      "ROUTES.TRANSFER_METHOD"
+    ],
+    [
+      "src/pages/BankAccountTransferPage.jsx:216",
+      "ROUTES.TRANSFER_METHOD"
+    ],
+    [
+      "src/pages/BillPaymentDetailsPage.jsx:29",
+      "ROUTES.BILL_PAYMENT_HISTORY"
+    ],
+    [
+      "src/pages/BillPaymentDetailsPage.jsx:62",
+      "ROUTES.BILL_PAYMENT_HISTORY"
+    ],
+    [
+      "src/pages/BillPaymentHistoryPage.jsx:56",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/BillPaymentHistoryPage.jsx:88",
+      "generatePath(ROUTES.BILL_PAYMENT_DETAILS, { paymentId: payment.id })"
+    ],
+    [
+      "src/pages/BillPaymentsPage.jsx:108",
+      "ROUTES.BILL_PAYMENT_HISTORY"
+    ],
+    [
+      "src/pages/BillPaymentsPage.jsx:115",
+      "ROUTES.ADD_PAYEE"
+    ],
+    [
+      "src/pages/BillPaymentsPage.jsx:135",
+      "ROUTES.ADD_PAYEE"
+    ],
+    [
+      "src/pages/BillPaymentsPage.jsx:149",
+      "generatePath(ROUTES.EDIT_PAYEE, { id: p.id })"
+    ],
+    [
+      "src/pages/BillPaymentsPage.jsx:152",
+      "generatePath(ROUTES.PAY_BILL, { payeeId: p.id })"
+    ],
+    [
+      "src/pages/ContactUsPage.jsx:101",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/CountrySelectionPage.jsx:30",
+      "ROUTES.TRANSFER_METHOD"
+    ],
+    [
+      "src/pages/CountrySelectionPage.jsx:45",
+      "ROUTES.GLOBAL_TRANSFER"
+    ],
+    [
+      "src/pages/CreditCardDetailsPage.jsx:28",
+      "ROUTES.ACCOUNTS_HUB"
+    ],
+    [
+      "src/pages/CreditCardDetailsPage.jsx:55",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/CreditCardDetailsPage.jsx:130",
+      "generatePath(ROUTES.CREDIT_CARD_PAYMENT, { id: card.id })"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:23",
+      "ROUTES.ACCOUNTS_HUB"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:46",
+      "ROUTES.ACCOUNTS_HUB"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:375",
+      "generatePath(ROUTES.CREDIT_CARD_DETAILS, { id: card.id })"
+    ],
+    [
+      "src/pages/CreditProductsPage.jsx:64",
+      "generatePath(ROUTES.LINE_OF_CREDIT_DETAILS, { id: lineOfCredit.id })"
+    ],
+    [
+      "src/pages/CreditProductsPage.jsx:76",
+      "generatePath(ROUTES.MORTGAGE_DETAILS, { id: mortgage.id })"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:80",
+      "ROUTES.FAST_TRANSFER"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:88",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:96",
+      "ROUTES.DEPOSIT"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:105",
+      "ROUTES.TRANSFER"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:130",
+      "ROUTES.TRANSFER"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:144",
+      "generatePath(ROUTES.ACCOUNT_DETAILS, { id: account.id })"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:157",
+      "generatePath(ROUTES.DEBIT_CARD_DETAILS, { id: card.id })"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:164",
+      "generatePath(ROUTES.CREDIT_CARD_DETAILS, { id: card.id })"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:176",
+      "ROUTES.TRANSACTIONS"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:187",
+      "generatePath(ROUTES.TRANSACTION_DETAILS, { id: tx.id })"
+    ],
+    [
+      "src/pages/DebitCardDetailsPage.jsx:40",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/DebitCardDetailsPage.jsx:70",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/DebitCardDetailsPage.jsx:126",
+      "generatePath(ROUTES.ACCOUNT_DETAILS, { id: linkedAccount.id })"
+    ],
+    [
+      "src/pages/DepositPage.jsx:17",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/EditAddressPage.jsx:30",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/EditAddressPage.jsx:50",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/EditAddressPage.jsx:86",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/EditEmailPage.jsx:34",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/EditEmailPage.jsx:54",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/EditEmailPage.jsx:91",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/EditPayeePage.jsx:42",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/EditPayeePage.jsx:80",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/EditPayeePage.jsx:104",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/EditPayeePage.jsx:173",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/EditPhonePage.jsx:30",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/EditPhonePage.jsx:50",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/EditPhonePage.jsx:87",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/EditRecipientPage.jsx:26",
+      "ROUTES.RECIPIENTS"
+    ],
+    [
+      "src/pages/EditRecipientPage.jsx:33",
+      "ROUTES.RECIPIENTS"
+    ],
+    [
+      "src/pages/EditRecipientPage.jsx:56",
+      "ROUTES.RECIPIENTS"
+    ],
+    [
+      "src/pages/EditRecipientPage.jsx:78",
+      "ROUTES.RECIPIENTS"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:104",
+      "ROUTES.SEND_MONEY"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:112",
+      "ROUTES.REQUEST_MONEY"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:120",
+      "ROUTES.RECIPIENTS"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:128",
+      "ROUTES.HISTORY"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:153",
+      "ROUTES.GLOBAL_TRANSFER"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:167",
+      "ROUTES.HISTORY"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:180",
+      "generatePath(ROUTES.TRANSFER_DETAILS, { id: transfer.id })"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:200",
+      "ROUTES.GLOBAL_TRANSFER_HISTORY"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:213",
+      "generatePath(ROUTES.GLOBAL_TRANSFER_DETAILS, { id: transfer.id })"
+    ],
+    [
+      "src/pages/GlobalTransferDetailsPage.jsx:22",
+      "ROUTES.GLOBAL_TRANSFER_HISTORY"
+    ],
+    [
+      "src/pages/GlobalTransferDetailsPage.jsx:34",
+      "ROUTES.GLOBAL_TRANSFER_HISTORY"
+    ],
+    [
+      "src/pages/GlobalTransferHistoryPage.jsx:38",
+      "ROUTES.GLOBAL_TRANSFER"
+    ],
+    [
+      "src/pages/GlobalTransferHistoryPage.jsx:72",
+      "generatePath(ROUTES.GLOBAL_TRANSFER_DETAILS, { id: transfer.id })"
+    ],
+    [
+      "src/pages/GlobalTransferPage.jsx:22",
+      "ROUTES.COUNTRY_SELECTION"
+    ],
+    [
+      "src/pages/GlobalTransferPage.jsx:122",
+      "ROUTES.GLOBAL_TRANSFER_HISTORY"
+    ],
+    [
+      "src/pages/GlobalTransferPage.jsx:135",
+      "generatePath(ROUTES.GLOBAL_TRANSFER_DETAILS, { id: transfer.id })"
+    ],
+    [
+      "src/pages/HistoryPage.jsx:47",
+      "ROUTES.FAST_TRANSFER"
+    ],
+    [
+      "src/pages/HistoryPage.jsx:71",
+      "generatePath(ROUTES.TRANSFER_DETAILS, { id: transfer.id })"
+    ],
+    [
+      "src/pages/InvestingProductDetailsPage.jsx:28",
+      "ROUTES.INVESTING_PRODUCTS"
+    ],
+    [
+      "src/pages/InvestingProductDetailsPage.jsx:75",
+      "ROUTES.INVESTING_PRODUCTS"
+    ],
+    [
+      "src/pages/InvestingProductsPage.jsx:105",
+      "generatePath(ROUTES.INVESTING_PRODUCT_DETAILS, { id: product.id })"
+    ],
+    [
+      "src/pages/LegalPlaceholderPage.jsx:9",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/LineOfCreditDetailsPage.jsx:18",
+      "ROUTES.CREDIT_PRODUCTS"
+    ],
+    [
+      "src/pages/LineOfCreditDetailsPage.jsx:33",
+      "ROUTES.CREDIT_PRODUCTS"
+    ],
+    [
+      "src/pages/LineOfCreditDetailsPage.jsx:99",
+      "ROUTES.LINE_OF_CREDIT_PAYMENT"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:22",
+      "ROUTES.CREDIT_PRODUCTS"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:45",
+      "ROUTES.ACCOUNTS_HUB"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:373",
+      "generatePath(ROUTES.LINE_OF_CREDIT_DETAILS, { id: product.id })"
+    ],
+    [
+      "src/pages/MortgageDetailsPage.jsx:18",
+      "ROUTES.CREDIT_PRODUCTS"
+    ],
+    [
+      "src/pages/MortgageDetailsPage.jsx:33",
+      "ROUTES.CREDIT_PRODUCTS"
+    ],
+    [
+      "src/pages/MortgageDetailsPage.jsx:99",
+      "ROUTES.MORTGAGE_PAYMENT"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:22",
+      "ROUTES.CREDIT_PRODUCTS"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:45",
+      "ROUTES.ACCOUNTS_HUB"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:373",
+      "generatePath(ROUTES.MORTGAGE_DETAILS, { id: product.id })"
+    ],
+    [
+      "src/pages/NotFoundPage.jsx:8",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/PayBillPage.jsx:43",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/PayBillPage.jsx:49",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/PayBillPage.jsx:90",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/PayBillPage.jsx:239",
+      "ROUTES.BILL_PAYMENTS"
+    ],
+    [
+      "src/pages/PayBillPage.jsx:242",
+      "generatePath(ROUTES.BILL_PAYMENT_DETAILS, { paymentId: paymentResult.id })"
+    ],
+    [
+      "src/pages/ProfilePage.jsx:75",
+      "ROUTES.EDIT_ADDRESS"
+    ],
+    [
+      "src/pages/ProfilePage.jsx:89",
+      "ROUTES.EDIT_PHONE"
+    ],
+    [
+      "src/pages/ProfilePage.jsx:103",
+      "ROUTES.EDIT_EMAIL"
+    ],
+    [
+      "src/pages/ProfilePage.jsx:122",
+      "ROUTES.SETTINGS"
+    ],
+    [
+      "src/pages/ProfilePage.jsx:137",
+      "ROUTES.CONTACT_US"
+    ],
+    [
+      "src/pages/RecipientsPage.jsx:22",
+      "generatePath(ROUTES.EDIT_RECIPIENT, { id: recipient.id })"
+    ],
+    [
+      "src/pages/RecipientsPage.jsx:57",
+      "ROUTES.FAST_TRANSFER"
+    ],
+    [
+      "src/pages/RecipientsPage.jsx:72",
+      "ROUTES.SEND_MONEY"
+    ],
+    [
+      "src/pages/RecipientsPage.jsx:91",
+      "ROUTES.SEND_MONEY"
+    ],
+    [
+      "src/pages/RequestMoneyPage.jsx:57",
+      "ROUTES.FAST_TRANSFER"
+    ],
+    [
+      "src/pages/RequestMoneyPage.jsx:71",
+      "ROUTES.FAST_TRANSFER"
+    ],
+    [
+      "src/pages/SecurityPage.jsx:58",
+      "ROUTES.SETTINGS"
+    ],
+    [
+      "src/pages/SendMoneyPage.jsx:61",
+      "ROUTES.FAST_TRANSFER"
+    ],
+    [
+      "src/pages/SendMoneyPage.jsx:75",
+      "ROUTES.FAST_TRANSFER"
+    ],
+    [
+      "src/pages/SettingsPage.jsx:43",
+      "ROUTES.PROFILE"
+    ],
+    [
+      "src/pages/SettingsPage.jsx:144",
+      "ROUTES.SECURITY"
+    ],
+    [
+      "src/pages/TransactionDetailsPage.jsx:19",
+      "ROUTES.TRANSACTIONS"
+    ],
+    [
+      "src/pages/TransactionDetailsPage.jsx:38",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/TransactionDetailsPage.jsx:201",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/TransactionsPage.jsx:14",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/TransactionsPage.jsx:14",
+      "generatePath(ROUTES.TRANSACTION_DETAILS, { id: tx.id })"
+    ],
+    [
+      "src/pages/TransferConfirmationPage.jsx:22",
+      "ROUTES.GLOBAL_TRANSFER"
+    ],
+    [
+      "src/pages/TransferConfirmationPage.jsx:54",
+      "ROUTES.GLOBAL_TRANSFER"
+    ],
+    [
+      "src/pages/TransferConfirmationPage.jsx:59",
+      "ROUTES.BANK_ACCOUNT_TRANSFER"
+    ],
+    [
+      "src/pages/TransferConfirmationPage.jsx:61",
+      "ROUTES.VISA_DIRECT_TRANSFER"
+    ],
+    [
+      "src/pages/TransferDetailsPage.jsx:19",
+      "ROUTES.HISTORY"
+    ],
+    [
+      "src/pages/TransferDetailsPage.jsx:31",
+      "ROUTES.HISTORY"
+    ],
+    [
+      "src/pages/TransferMethodPage.jsx:19",
+      "ROUTES.BANK_ACCOUNT_TRANSFER"
+    ],
+    [
+      "src/pages/TransferMethodPage.jsx:21",
+      "ROUTES.VISA_DIRECT_TRANSFER"
+    ],
+    [
+      "src/pages/TransferMethodPage.jsx:25",
+      "ROUTES.COUNTRY_SELECTION"
+    ],
+    [
+      "src/pages/TransferMethodPage.jsx:39",
+      "ROUTES.COUNTRY_SELECTION"
+    ],
+    [
+      "src/pages/TransferPage.jsx:81",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/TransferPage.jsx:94",
+      "ROUTES.TRANSFER_SUCCESS"
+    ],
+    [
+      "src/pages/TransferSuccessPage.jsx:22",
+      "ROUTES.TRANSFER"
+    ],
+    [
+      "src/pages/TransferSuccessPage.jsx:119",
+      "ROUTES.DASHBOARD"
+    ],
+    [
+      "src/pages/TransferSuccessPage.jsx:122",
+      "generatePath(ROUTES.ACCOUNT_DETAILS, { id: transfer.fromAccountId })"
+    ],
+    [
+      "src/pages/VisaDirectTransferPage.jsx:91",
+      "ROUTES.TRANSFER_CONFIRMATION"
+    ],
+    [
+      "src/pages/VisaDirectTransferPage.jsx:95",
+      "ROUTES.COUNTRY_SELECTION"
+    ],
+    [
+      "src/pages/VisaDirectTransferPage.jsx:96",
+      "ROUTES.TRANSFER_METHOD"
+    ],
+    [
+      "src/pages/VisaDirectTransferPage.jsx:110",
+      "ROUTES.TRANSFER_METHOD"
+    ],
+    [
+      "src/pages/VisaDirectTransferPage.jsx:224",
+      "ROUTES.TRANSFER_METHOD"
+    ],
+    [
+      "src/routes/useSafeBack.js:5",
+      "-1"
+    ],
+    [
+      "src/routes/useSafeBack.js:6",
+      "fallback"
+    ]
+  ],
+  "controls": [
+    [
+      "src/components/AccountCard.jsx:40",
+      " {t('accounts.viewDetails')} <ArrowRight className=\"w-4 h-4 group-hover:translate-x-1 transition-transform duration-200\" /> ",
+      "type,onClick,variant,className"
+    ],
+    [
+      "src/components/CardLockButton.jsx:29",
+      " {isLocked ? <Unlock className=\"w-4 h-4 mr-2\" /> : <Lock className=\"w-4 h-4 mr-2\" />} {isLocked ? t('cards.actions.unlock') : t('cards.actions.lock')}",
+      "variant,className,onClick"
+    ],
+    [
+      "src/components/ConfirmationModal.jsx:43",
+      " {cancelText} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/components/ConfirmationModal.jsx:50",
+      " {confirmText} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/components/CreditProductCard.jsx:105",
+      "View details <ArrowRight className=\"w-4 h-4 group-hover:translate-x-1 transition-transform duration-200\" /> ",
+      "type,onClick,variant,className"
+    ],
+    [
+      "src/components/DepositModal.jsx:93",
+      " <Camera className=\"w-5 h-5 mr-2\" /> {t('depositModal.openCamera')} ",
+      "className,size,onClick"
+    ],
+    [
+      "src/components/DepositModal.jsx:99",
+      " {t('depositModal.cancel')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/components/DepositModal.jsx:111",
+      " {t('depositModal.close')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/components/DirectDepositCard.jsx:50",
+      " <Copy className=\"w-4 h-4 mr-2\" /> {t('directDeposit.copyAccount')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/components/DirectDepositCard.jsx:58",
+      " <CheckCircle2 className=\"w-4 h-4 mr-2\" /> {t('directDeposit.copyAll')} ",
+      "className,onClick"
+    ],
+    [
+      "src/components/ErrorBoundary.jsx:13",
+      "Reload / Recharger",
+      "type,className,onClick"
+    ],
+    [
+      "src/components/Header.jsx:40",
+      "<Link to={ROUTES.DASHBOARD}> {t('nav.dashboard')} </Link>",
+      "asChild,variant,className"
+    ],
+    [
+      "src/components/Header.jsx:43",
+      "<Link to={ROUTES.ACCOUNTS_HUB}> {t('nav.accounts')} </Link>",
+      "asChild,variant,className"
+    ],
+    [
+      "src/components/Header.jsx:52",
+      " {t('navigation.transfer')} ",
+      "type,aria-expanded,aria-controls,onClick,variant,className"
+    ],
+    [
+      "src/components/Header.jsx:71",
+      "<Link to={ROUTES.BILL_PAYMENTS}> {t('nav.payments')} </Link>",
+      "asChild,variant,className"
+    ],
+    [
+      "src/components/Header.jsx:74",
+      "<Link to={ROUTES.INVESTING_PRODUCTS}> {t('nav.investing')} </Link>",
+      "asChild,variant,className"
+    ],
+    [
+      "src/components/Header.jsx:77",
+      "<Link to={ROUTES.CREDIT_PRODUCTS}> {t('nav.creditProducts')} </Link>",
+      "asChild,variant,className"
+    ],
+    [
+      "src/components/Header.jsx:86",
+      "<Link to={ROUTES.PROFILE} aria-label=\"Profile\"> <User className=\"w-5 h-5\" /> </Link>",
+      "asChild,variant,size,className"
+    ],
+    [
+      "src/components/InvestingProductCard.jsx:53",
+      "View holdings <ArrowRight className=\"w-4 h-4 group-hover:translate-x-1 transition-transform duration-200\" /> ",
+      "type,onClick,variant,className"
+    ],
+    [
+      "src/components/MobileBottomNav.jsx:48",
+      " <div className={`p-1.5 rounded-full transition-all duration-200 ${active ? 'bg-primary/10 text-primary' : 'text-muted-foreground'}`}> <Icon className",
+      "key,onClick,className"
+    ],
+    [
+      "src/components/NotificationBell.jsx:36",
+      " <Bell className=\"w-5 h-5\" /> {unreadCount > 0 && ( <span className=\"absolute top-1 right-1 w-2.5 h-2.5 bg-destructive rounded-full border-2 border-ba",
+      "variant,size,className"
+    ],
+    [
+      "src/components/NotificationBell.jsx:48",
+      " {t('notifications.markAllAsRead')} ",
+      "variant,size,className,onClick"
+    ],
+    [
+      "src/components/NotificationBell.jsx:53",
+      " {t('notifications.clearAll')} ",
+      "variant,size,className,onClick"
+    ],
+    [
+      "src/components/PayeeCard.jsx:55",
+      " <CreditCard className=\"w-4 h-4 mr-2\" /> {t('billPayments.payBill')} ",
+      "size,onClick,className"
+    ],
+    [
+      "src/components/PayeeCard.jsx:65",
+      " <Edit2 className=\"w-4 h-4 mr-2 sm:mr-0\" /> <span className=\"sm:hidden\">{t('billPayments.edit')}</span> ",
+      "variant,size,onClick,className"
+    ],
+    [
+      "src/components/PayeeCard.jsx:76",
+      " <Ban className=\"w-4 h-4 mr-2 sm:mr-0\" /> <span className=\"sm:hidden\">{t('billPayments.stop')}</span> ",
+      "variant,size,onClick,className"
+    ],
+    [
+      "src/components/PayeeCard.jsx:86",
+      " <PlayCircle className=\"w-4 h-4 mr-2 sm:mr-0\" /> <span className=\"sm:hidden\">{t('billPayments.resume')}</span> ",
+      "variant,size,onClick,className"
+    ],
+    [
+      "src/components/PayeeCard.jsx:97",
+      " <Trash2 className=\"w-4 h-4 mr-2 sm:mr-0\" /> <span className=\"sm:hidden\">{t('billPayments.remove')}</span> ",
+      "variant,size,onClick,className"
+    ],
+    [
+      "src/components/RecipientForm.jsx:90",
+      "Cancel ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/components/RecipientForm.jsx:93",
+      "Continue ",
+      "type,className"
+    ],
+    [
+      "src/components/RecipientListItem.jsx:31",
+      " <Edit2 className=\"w-4 h-4 mr-2 sm:mr-0\" /> <span className=\"sm:hidden\">Edit</span> ",
+      "variant,size,onClick,className"
+    ],
+    [
+      "src/components/RecipientListItem.jsx:41",
+      " <Trash2 className=\"w-4 h-4 mr-2 sm:mr-0\" /> <span className=\"sm:hidden\">Remove</span> ",
+      "variant,size,onClick,className"
+    ],
+    [
+      "src/components/RecipientSelector.jsx:9",
+      " <Plus className=\"w-5 h-5 mr-2 text-primary\" /> <span className=\"font-medium\">Add New Recipient</span> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/components/RequestConfirmation.jsx:55",
+      "Edit ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/components/RequestConfirmation.jsx:58",
+      "Send Request ",
+      "type,className,onClick"
+    ],
+    [
+      "src/components/RequestDetailsForm.jsx:100",
+      "Back ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/components/RequestDetailsForm.jsx:103",
+      "Review Request ",
+      "type,className"
+    ],
+    [
+      "src/components/TransactionDetailsModal.jsx:110",
+      " <AlertCircle className=\"w-4 h-4 mr-2\" /> {t('transactions.dispute')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/components/TransactionDetailsModal.jsx:133",
+      " {t('common.cancel')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/components/TransactionDetailsModal.jsx:140",
+      " {t('transactions.confirmDispute')} ",
+      "className,onClick"
+    ],
+    [
+      "src/components/TransactionFilter.jsx:49",
+      " <Filter className=\"w-4 h-4\" /> {t('filters.title')} {activeFilterCount > 0 && ( <span className=\"ml-1 w-5 h-5 rounded-full bg-primary text-primary-fo",
+      "variant,size,className"
+    ],
+    [
+      "src/components/TransactionFilter.jsx:61",
+      " <X className=\"w-4 h-4 mr-1\" /> {t('filters.clearFilters')} ",
+      "variant,size,onClick,className"
+    ],
+    [
+      "src/components/TransactionFilter.jsx:84",
+      " {preset.label} ",
+      "key,variant,size,onClick,className"
+    ],
+    [
+      "src/components/TransactionFilter.jsx:144",
+      "{t('filters.clearFilters')}",
+      "variant,onClick"
+    ],
+    [
+      "src/components/TransactionFilter.jsx:145",
+      "{t('filters.applyFilters')}",
+      "onClick"
+    ],
+    [
+      "src/components/TransferConfirmation.jsx:70",
+      "Edit ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/components/TransferConfirmation.jsx:73",
+      "Send Money ",
+      "type,className,onClick"
+    ],
+    [
+      "src/components/TransferDetailsForm.jsx:135",
+      "Back ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/components/TransferDetailsForm.jsx:138",
+      "Review Transfer ",
+      "type,className"
+    ],
+    [
+      "src/components/TransferMenu.jsx:78",
+      " <div className=\"mt-0.5 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0\"> <opt.icon className=\"w-4 h-4 text-primary\"",
+      "key,onClick,className"
+    ],
+    [
+      "src/components/TransferMenu.jsx:119",
+      " <X className=\"w-5 h-5\" /> ",
+      "onClick,className"
+    ],
+    [
+      "src/components/TransferMenu.jsx:125",
+      " <div className=\"w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0\"> <opt.icon className=\"w-6 h-6 text-primary\" /> <",
+      "key,onClick,className"
+    ],
+    [
+      "src/pages/AccountDetailsPage.jsx:53",
+      "{t('accounts.returnToDashboard')}",
+      "onClick"
+    ],
+    [
+      "src/pages/AccountDetailsPage.jsx:92",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('common.back')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/AccountDetailsPage.jsx:115",
+      " <ArrowDownToLine className=\"w-4 h-4 mr-2\" /> {t('accountDetails.deposit')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/AccountDetailsPage.jsx:140",
+      " <ArrowDownToLine className=\"w-4 h-4 mr-2\" /> {t('accountDetails.deposit')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:88",
+      " <ArrowDownToLine className=\"w-4 h-4 mr-1\" /> {t('accountsHub.deposit')} ",
+      "variant,size,className,onClick"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:157",
+      " {t('accounts.viewDetails')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:160",
+      " {t('accountsHub.pay')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:205",
+      " {t('accounts.viewDetails')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:208",
+      " {t('accountsHub.pay')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/AccountsHubPage.jsx:235",
+      " {t('accountsHub.viewInvesting')} <ArrowRight className=\"w-4 h-4 ml-2\" /> ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/AddPayeePage.jsx:82",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to Payments ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/AddPayeePage.jsx:116",
+      " <div className=\"w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0\"> <Building2 className=\"w-5 h-5 text-primary\" /> ",
+      "key,onClick,className"
+    ],
+    [
+      "src/pages/AddPayeePage.jsx:153",
+      "Change ",
+      "variant,size,onClick"
+    ],
+    [
+      "src/pages/AddPayeePage.jsx:203",
+      "Cancel ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/pages/AddPayeePage.jsx:211",
+      "Save Payee ",
+      "type,className"
+    ],
+    [
+      "src/pages/BankAccountTransferPage.jsx:86",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/BankAccountTransferPage.jsx:216",
+      "Cancel ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/pages/BankAccountTransferPage.jsx:219",
+      "Review Transfer ",
+      "type,className"
+    ],
+    [
+      "src/pages/BillPaymentDetailsPage.jsx:60",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('billPayments.viewHistory')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/BillPaymentDetailsPage.jsx:77",
+      " <Ban className=\"w-4 h-4 mr-2\" /> {t('billPayments.cancelPayment')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/BillPaymentHistoryPage.jsx:54",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('billPayments.backToPayments')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/BillPaymentsPage.jsx:106",
+      " <History className=\"w-4 h-4 mr-2\" /> {t('billPayments.history')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/BillPaymentsPage.jsx:114",
+      " <Plus className=\"w-4 h-4 mr-2\" /> {t('billPayments.addPayee')} ",
+      "onClick,className"
+    ],
+    [
+      "src/pages/BillPaymentsPage.jsx:134",
+      " <Plus className=\"w-4 h-4 mr-2\" /> {t('billPayments.addFirstPayee')} ",
+      "onClick,variant"
+    ],
+    [
+      "src/pages/ContactUsPage.jsx:99",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('contactUs.backToProfile')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/ContactUsPage.jsx:147",
+      " {t('contactUs.viewDetails')} ",
+      "type,variant,className,aria-expanded,onClick"
+    ],
+    [
+      "src/pages/ContactUsPage.jsx:150",
+      " <Phone className=\"w-4 h-4 mr-2\" /> {t('contactUs.callNow')} ",
+      "type,disabled,title,className"
+    ],
+    [
+      "src/pages/CountrySelectionPage.jsx:43",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/CreditCardDetailsPage.jsx:55",
+      "{t('accounts.returnToDashboard')}",
+      "onClick"
+    ],
+    [
+      "src/pages/CreditCardDetailsPage.jsx:104",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('common.back')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/CreditCardDetailsPage.jsx:127",
+      " <CreditCardIcon className=\"w-5 h-5 mr-2\" /> {t('cards.payCard')} ",
+      "size,className,onClick"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:46",
+      "{t('common.back')}",
+      "onClick"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:144",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {step === 1 ? t('common.back') : t('common.edit')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:200",
+      " {t('paymentFlow.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:233",
+      " {t('paymentFlow.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:242",
+      " <span className=\"text-sm font-normal\">{t('paymentFlow.payFullBalance')}</span> <span className=\"text-lg font-bold\" style={{ fontVariantNumeric: 'tabu",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:250",
+      " <span className=\"text-sm font-normal\">{t('paymentFlow.payMinimum')}</span> <span className=\"text-lg font-bold\" style={{ fontVariantNumeric: 'tabular-",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:284",
+      " {t('paymentFlow.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:317",
+      " {t('paymentFlow.confirm')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/CreditCardPaymentPage.jsx:375",
+      " {t('paymentFlow.backToAccount')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:77",
+      " <Send className=\"w-6 h-6\" /> <span>{t('dashboard.sendMoney')}</span> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:85",
+      " <Receipt className=\"w-6 h-6\" /> <span>{t('dashboard.payBills')}</span> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:93",
+      " <ArrowDownToLine className=\"w-6 h-6\" /> <span>{t('dashboard.deposit')}</span> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:102",
+      " <ArrowRightLeft className=\"w-6 h-6\" /> <span>{t('dashboard.transfer')}</span> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:130",
+      " {t('dashboard.transfer')} ",
+      "onClick,className"
+    ],
+    [
+      "src/pages/DashboardPage.jsx:176",
+      " {t('dashboard.viewAll')} <ChevronRight className=\"w-4 h-4 ml-1\" /> ",
+      "variant,size,className,onClick"
+    ],
+    [
+      "src/pages/DebitCardDetailsPage.jsx:40",
+      "{t('accounts.returnToDashboard')}",
+      "onClick"
+    ],
+    [
+      "src/pages/DebitCardDetailsPage.jsx:68",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('accounts.returnToDashboard')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/DepositPage.jsx:88",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('common.back')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/DepositPage.jsx:129",
+      " <Camera className=\"w-5 h-5 mr-2\" /> {t('deposit.openCamera')} ",
+      "className,size,onClick"
+    ],
+    [
+      "src/pages/DepositPage.jsx:135",
+      " {t('deposit.cancel')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/DepositPage.jsx:147",
+      " {t('deposit.close')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/EditAddressPage.jsx:48",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to Profile ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/EditAddressPage.jsx:86",
+      "Cancel ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/pages/EditAddressPage.jsx:89",
+      "Save Changes ",
+      "type,className"
+    ],
+    [
+      "src/pages/EditEmailPage.jsx:52",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to Profile ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/EditEmailPage.jsx:91",
+      "Cancel ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/pages/EditEmailPage.jsx:94",
+      "Save Changes ",
+      "type,className"
+    ],
+    [
+      "src/pages/EditPayeePage.jsx:102",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to Payments ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/EditPayeePage.jsx:169",
+      "Cancel ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/pages/EditPayeePage.jsx:177",
+      "Save Changes ",
+      "type,className"
+    ],
+    [
+      "src/pages/EditPhonePage.jsx:48",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to Profile ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/EditPhonePage.jsx:87",
+      "Cancel ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/pages/EditPhonePage.jsx:90",
+      "Save Changes ",
+      "type,className"
+    ],
+    [
+      "src/pages/EditRecipientPage.jsx:54",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to Recipients ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:101",
+      " <Send className=\"w-6 h-6\" /> <span>{t('fastTransfer.sendMoney')}</span> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:109",
+      " <Download className=\"w-6 h-6\" /> <span>{t('fastTransfer.requestMoney')}</span> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:117",
+      " <Users className=\"w-6 h-6\" /> <span>{t('fastTransfer.recipients')}</span> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:125",
+      " <History className=\"w-6 h-6\" /> <span>{t('fastTransfer.history')}</span> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:151",
+      " {t('fastTransfer.sendGlobally')} <ArrowRight className=\"w-4 h-4 ml-2\" /> ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:167",
+      " {t('fastTransfer.viewAll')} ",
+      "variant,size,onClick"
+    ],
+    [
+      "src/pages/FastTransferPage.jsx:200",
+      " {t('fastTransfer.viewAll')} ",
+      "variant,size,onClick"
+    ],
+    [
+      "src/pages/GlobalTransferDetailsPage.jsx:84",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/GlobalTransferDetailsPage.jsx:182",
+      " <Ban className=\"w-4 h-4 mr-2\" /> Cancel Transfer ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/GlobalTransferHistoryPage.jsx:36",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to Global Transfer ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/GlobalTransferPage.jsx:63",
+      " {t('globalTransfer.newTransfer')} ",
+      "onClick,className"
+    ],
+    [
+      "src/pages/GlobalTransferPage.jsx:84",
+      " {t('globalTransfer.sendToBank')} <ArrowRight className=\"w-4 h-4 ml-2\" /> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/GlobalTransferPage.jsx:107",
+      " {t('globalTransfer.sendToCard')} <ArrowRight className=\"w-4 h-4 ml-2\" /> ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/GlobalTransferPage.jsx:122",
+      " {t('globalTransfer.viewHistory')} ",
+      "variant,size,onClick"
+    ],
+    [
+      "src/pages/GlobalTransferPage.jsx:146",
+      " {t('globalTransfer.startTransfer')} ",
+      "onClick,variant"
+    ],
+    [
+      "src/pages/HistoryPage.jsx:45",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to FastTransfer ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/InvestingProductDetailsPage.jsx:28",
+      "Return to investing",
+      "onClick"
+    ],
+    [
+      "src/pages/InvestingProductDetailsPage.jsx:73",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to investing ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/LegalPlaceholderPage.jsx:9",
+      "<Link to={ROUTES.DASHBOARD}>{t('nav.dashboard')}</Link>",
+      "asChild"
+    ],
+    [
+      "src/pages/LineOfCreditDetailsPage.jsx:33",
+      "{t('creditProducts.returnToCredit')}",
+      "onClick"
+    ],
+    [
+      "src/pages/LineOfCreditDetailsPage.jsx:77",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('common.back')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/LineOfCreditDetailsPage.jsx:97",
+      " {t('creditProducts.makePayment')} ",
+      "size,onClick"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:45",
+      "{t('common.back')}",
+      "onClick"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:142",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {step === 1 ? t('common.back') : t('common.edit')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:198",
+      " {t('paymentFlow.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:231",
+      " {t('paymentFlow.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:240",
+      " <span className=\"text-sm font-normal\">{t('paymentFlow.payFullBalance')}</span> <span className=\"text-lg font-bold\" style={{ fontVariantNumeric: 'tabu",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:248",
+      " <span className=\"text-sm font-normal\">{t('paymentFlow.payMinimum')}</span> <span className=\"text-lg font-bold\" style={{ fontVariantNumeric: 'tabular-",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:282",
+      " {t('paymentFlow.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:315",
+      " {t('paymentFlow.confirm')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/LineOfCreditPaymentPage.jsx:373",
+      " {t('paymentFlow.backToAccount')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/MortgageDetailsPage.jsx:33",
+      "{t('creditProducts.returnToCredit')}",
+      "onClick"
+    ],
+    [
+      "src/pages/MortgageDetailsPage.jsx:77",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('common.back')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/MortgageDetailsPage.jsx:97",
+      " {t('creditProducts.makePayment')} ",
+      "size,onClick"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:45",
+      "{t('common.back')}",
+      "onClick"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:142",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {step === 1 ? t('common.back') : t('common.edit')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:198",
+      " {t('paymentFlow.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:231",
+      " {t('paymentFlow.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:240",
+      " <span className=\"text-sm font-normal\">{t('paymentFlow.payFullBalance')}</span> <span className=\"text-lg font-bold\" style={{ fontVariantNumeric: 'tabu",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:248",
+      " <span className=\"text-sm font-normal\">{t('creditProducts.monthlyPayment')}</span> <span className=\"text-lg font-bold\" style={{ fontVariantNumeric: 't",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:282",
+      " {t('paymentFlow.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:315",
+      " {t('paymentFlow.confirm')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/MortgagePaymentPage.jsx:373",
+      " {t('paymentFlow.backToAccount')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/NotFoundPage.jsx:8",
+      "<Link to={ROUTES.DASHBOARD}>{language === 'fr' ? 'Tableau de bord' : 'Return to dashboard'}</Link>",
+      "asChild"
+    ],
+    [
+      "src/pages/PayBillPage.jsx:134",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {step === 1 ? t('billPayments.backToPayments') : t('common.change')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/PayBillPage.jsx:194",
+      " {t('common.continue')} ",
+      "className,onClick,disabled"
+    ],
+    [
+      "src/pages/PayBillPage.jsx:213",
+      " {t('billPayments.confirmPayment')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/PayBillPage.jsx:239",
+      " {t('billPayments.backToPayments')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/PayBillPage.jsx:242",
+      " {t('billPayments.viewHistory')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/RecipientsPage.jsx:55",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to FastTransfer ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/RecipientsPage.jsx:71",
+      " <Plus className=\"w-4 h-4 mr-2\" /> Add Recipient ",
+      "onClick,className"
+    ],
+    [
+      "src/pages/RecipientsPage.jsx:90",
+      " <Plus className=\"w-4 h-4 mr-2\" /> Add your first recipient ",
+      "onClick,variant"
+    ],
+    [
+      "src/pages/RequestMoneyPage.jsx:87",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/SecurityPage.jsx:56",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('common.back')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/SecurityPage.jsx:156",
+      " {t('security.remove')} ",
+      "type,disabled,title,variant,size,className"
+    ],
+    [
+      "src/pages/SendMoneyPage.jsx:91",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/SettingsPage.jsx:41",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('settings.backToProfile')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/TransactionDetailsPage.jsx:38",
+      "{t('accounts.returnToDashboard')}",
+      "onClick"
+    ],
+    [
+      "src/pages/TransactionDetailsPage.jsx:93",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {t('common.back')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/TransactionDetailsPage.jsx:147",
+      " <AlertCircle className=\"w-4 h-4 mr-2\" /> {t('transactions.dispute')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/TransactionDetailsPage.jsx:170",
+      " {t('common.cancel')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/TransactionDetailsPage.jsx:177",
+      " {t('transactions.confirmDispute')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/TransactionDetailsPage.jsx:200",
+      " {t('accounts.returnToDashboard')} ",
+      "onClick,className"
+    ],
+    [
+      "src/pages/TransactionsPage.jsx:14",
+      "<Link to={ROUTES.DASHBOARD}>{t('nav.dashboard')}</Link>",
+      "asChild,variant,className"
+    ],
+    [
+      "src/pages/TransferConfirmationPage.jsx:75",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back to Edit ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/TransferConfirmationPage.jsx:162",
+      "Edit ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/pages/TransferConfirmationPage.jsx:165",
+      "Confirm Transfer ",
+      "type,className,onClick"
+    ],
+    [
+      "src/pages/TransferDetailsPage.jsx:81",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/TransferDetailsPage.jsx:165",
+      " <Ban className=\"w-4 h-4 mr-2\" /> Cancel Transfer ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/TransferMethodPage.jsx:37",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/TransferPage.jsx:110",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> {step === 1 ? t('dashboard.accounts') : t('transfer.edit')} ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/TransferPage.jsx:173",
+      " {t('transfer.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/TransferPage.jsx:212",
+      " {t('transfer.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/TransferPage.jsx:265",
+      " {t('transfer.continue')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/TransferPage.jsx:310",
+      " {t('transfer.confirm')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/TransferSuccessPage.jsx:119",
+      " {t('transfer.backToAccounts')} ",
+      "variant,className,onClick"
+    ],
+    [
+      "src/pages/TransferSuccessPage.jsx:122",
+      " {t('transfer.viewHistory')} ",
+      "className,onClick"
+    ],
+    [
+      "src/pages/VisaDirectTransferPage.jsx:108",
+      " <ArrowLeft className=\"w-4 h-4 mr-2\" /> Back ",
+      "variant,onClick,className"
+    ],
+    [
+      "src/pages/VisaDirectTransferPage.jsx:224",
+      "Cancel ",
+      "type,variant,className,onClick"
+    ],
+    [
+      "src/pages/VisaDirectTransferPage.jsx:227",
+      "Review Transfer ",
+      "type,className,disabled"
+    ]
+  ],
+  "inactive": [
+    [
+      "src/components/NotificationBell.jsx:36",
+      " <Bell className=\"w-5 h-5\" /> {unreadCount > 0 && ( <span className=\"absolute top-1 right-1 w-2.5 h-2.5 bg-destructive rounded-full border-2 border-ba",
+      "variant,size,className"
+    ],
+    [
+      "src/components/TransactionFilter.jsx:49",
+      " <Filter className=\"w-4 h-4\" /> {t('filters.title')} {activeFilterCount > 0 && ( <span className=\"ml-1 w-5 h-5 rounded-full bg-primary text-primary-fo",
+      "variant,size,className"
+    ]
+  ]
+}

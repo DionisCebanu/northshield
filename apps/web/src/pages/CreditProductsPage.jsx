@@ -1,9 +1,8 @@
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import CreditProductCard from '@/components/CreditProductCard.jsx';
 import { creditProducts } from '@/data/mockData.js';
 
@@ -39,8 +38,7 @@ function CreditProductsPage() {
         <meta name="description" content="Manage your line of credit and mortgage accounts" />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -63,7 +61,7 @@ function CreditProductsPage() {
                   <div className="max-w-md">
                     <CreditProductCard
                       product={lineOfCredit}
-                      onClick={() => navigate(`/credit-products/loc/${lineOfCredit.id}`)}
+                      onClick={() => navigate(generatePath(ROUTES.LINE_OF_CREDIT_DETAILS, { id: lineOfCredit.id }))}
                     />
                   </div>
                 </motion.div>
@@ -75,7 +73,7 @@ function CreditProductsPage() {
                   <div className="max-w-md">
                     <CreditProductCard
                       product={mortgage}
-                      onClick={() => navigate(`/credit-products/mortgage/${mortgage.id}`)}
+                      onClick={() => navigate(generatePath(ROUTES.MORTGAGE_DETAILS, { id: mortgage.id }))}
                     />
                   </div>
                 </motion.div>
@@ -84,7 +82,6 @@ function CreditProductsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

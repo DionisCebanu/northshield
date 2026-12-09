@@ -1,0 +1,20 @@
+{
+  "files": 184,
+  "imports": 632,
+  "routeCount": 51,
+  "navCount": 162,
+  "controlCount": 197,
+  "errors": [],
+  "inactive": [
+    [
+      "src/components/NotificationBell.jsx:36",
+      " <Bell className=\"w-5 h-5\" /> {unreadCount > 0 && ( <span className=\"absolute top-1 right-1 w-2.5 h-2.5 bg-destructive rounded-full border-2 border-ba",
+      "variant,size,className"
+    ],
+    [
+      "src/components/TransactionFilter.jsx:49",
+      " <Filter className=\"w-4 h-4\" /> {t('filters.title')} {activeFilterCount > 0 && ( <span className=\"ml-1 w-5 h-5 rounded-full bg-primary text-primary-fo",
+      "variant,size,className"
+    ]
+  ]
+}

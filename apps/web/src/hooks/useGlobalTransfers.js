@@ -1,25 +1,10 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback } from 'react';
+import { useLocalStorage } from './useLocalStorage.js';
 
 const STORAGE_KEY = 'northshield_global_transfers';
 
 export function useGlobalTransfers() {
-  const [transfers, setTransfers] = useState([]);
-
-  useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        setTransfers(JSON.parse(stored));
-      } catch (e) {
-        console.error('Failed to parse global transfers', e);
-      }
-    }
-  }, []);
-
-  const saveToStorage = (newTransfers) => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(newTransfers));
-    setTransfers(newTransfers);
-  };
+  const [transfers, setTransfers] = useLocalStorage(STORAGE_KEY, []);
 
   const getGlobalTransfers = useCallback(() => {
     return [...transfers].sort((a, b) => new Date(b.dateCreated) - new Date(a.dateCreated));
@@ -32,12 +17,12 @@ export function useGlobalTransfers() {
       dateCreated: new Date().toISOString(),
       status: transferData.status || 'Pending'
     };
-    saveToStorage([newTransfer, ...transfers]);
+    setTransfers(prev => [newTransfer, ...prev]);
     return newTransfer;
-  }, [transfers]);
+  }, [setTransfers]);
 
   const updateTransferStatus = useCallback((transferId, status) => {
-    const updated = transfers.map(t => {
+    setTransfers(prev => prev.map(t => {
       if (t.id === transferId) {
         return {
           ...t,
@@ -46,18 +31,16 @@ export function useGlobalTransfers() {
         };
       }
       return t;
-    });
-    saveToStorage(updated);
-  }, [transfers]);
+    }));
+  }, [setTransfers]);
 
   const getTransferById = useCallback((transferId) => {
     return transfers.find(t => t.id === transferId);
   }, [transfers]);
 
   const deleteTransfer = useCallback((transferId) => {
-    const filtered = transfers.filter(t => t.id !== transferId);
-    saveToStorage(filtered);
-  }, [transfers]);
+    setTransfers(prev => prev.filter(t => t.id !== transferId));
+  }, [setTransfers]);
 
   const getTransfersByFilter = useCallback((filterType) => {
     const all = getGlobalTransfers();

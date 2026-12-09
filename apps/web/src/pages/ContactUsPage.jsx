@@ -1,9 +1,8 @@
-import React from 'react';
+import { ROUTES } from '@/routes/paths.js';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, Phone, CreditCard, Building2, TrendingUp, Home, ShieldAlert } from 'lucide-react';
@@ -11,7 +10,8 @@ import { useTranslation } from '@/hooks/useTranslation.js';
 
 function ContactUsPage() {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const [expanded, setExpanded] = useState(null);
 
   const supportCategories = [
     {
@@ -92,14 +92,13 @@ function ContactUsPage() {
         <title>{t('contactUs.title')} - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
             <Button
               variant="ghost"
-              onClick={() => navigate('/profile')}
+              onClick={() => navigate(ROUTES.PROFILE)}
               className="mb-6 transition-all duration-200 active:scale-[0.98]"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -145,14 +144,15 @@ function ContactUsPage() {
                             </div>
                           </div>
                           <div className="flex gap-3">
-                            <Button variant="outline" className="flex-1">
+                            <Button type="button" variant="outline" className="flex-1" aria-expanded={expanded === category.id} onClick={() => setExpanded(old => old === category.id ? null : category.id)}>
                               {t('contactUs.viewDetails')}
                             </Button>
-                            <Button className="flex-1">
+                            <Button type="button" disabled title={language === 'fr' ? 'Numéro de démonstration' : 'Demo number only'} className="flex-1">
                               <Phone className="w-4 h-4 mr-2" />
                               {t('contactUs.callNow')}
                             </Button>
                           </div>
+                          {expanded === category.id && <p className="mt-3 text-sm text-muted-foreground">{language === 'fr' ? 'Coordonnées fictives pour la démonstration. Aucun service téléphonique réel.' : 'Illustrative contact information for this demo. No live phone service.'}</p>}
                         </div>
                       </CardContent>
                     </Card>
@@ -163,7 +163,6 @@ function ContactUsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

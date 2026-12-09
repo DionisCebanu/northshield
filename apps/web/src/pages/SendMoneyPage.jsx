@@ -1,9 +1,8 @@
+import { ROUTES } from '@/routes/paths.js';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import RecipientSelector from '@/components/RecipientSelector.jsx';
 import RecipientForm from '@/components/RecipientForm.jsx';
 import TransferDetailsForm from '@/components/TransferDetailsForm.jsx';
@@ -59,7 +58,7 @@ function SendMoneyPage() {
     });
 
     toast.success(`Money sent to ${selectedRecipient.nickname || selectedRecipient.fullName}`);
-    navigate('/fasttransfer');
+    navigate(ROUTES.FAST_TRANSFER);
   };
 
   const getStepTitle = () => {
@@ -73,7 +72,7 @@ function SendMoneyPage() {
   };
 
   const handleBack = () => {
-    if (step === 1) navigate('/fasttransfer');
+    if (step === 1) navigate(ROUTES.FAST_TRANSFER);
     else if (step === 2) setStep(1);
     else if (step === 3) setStep(1);
     else if (step === 4) setStep(3);
@@ -85,8 +84,7 @@ function SendMoneyPage() {
         <title>Send Money - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -160,7 +158,6 @@ function SendMoneyPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

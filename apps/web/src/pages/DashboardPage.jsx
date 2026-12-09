@@ -1,9 +1,8 @@
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import AccountCard from '@/components/AccountCard.jsx';
 import CardDisplay from '@/components/CardDisplay.jsx';
 import TransactionItem from '@/components/TransactionItem.jsx';
@@ -48,8 +47,7 @@ function DashboardPage() {
         <meta name="description" content="NorthShield Bank Dashboard" />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -79,7 +77,7 @@ function DashboardPage() {
                   <Button 
                     variant="outline" 
                     className="h-24 flex flex-col gap-2 hover:border-primary hover:text-primary transition-all duration-200"
-                    onClick={() => navigate('/fasttransfer')}
+                    onClick={() => navigate(ROUTES.FAST_TRANSFER)}
                   >
                     <Send className="w-6 h-6" />
                     <span>{t('dashboard.sendMoney')}</span>
@@ -87,7 +85,7 @@ function DashboardPage() {
                   <Button 
                     variant="outline" 
                     className="h-24 flex flex-col gap-2 hover:border-primary hover:text-primary transition-all duration-200"
-                    onClick={() => navigate('/payments')}
+                    onClick={() => navigate(ROUTES.BILL_PAYMENTS)}
                   >
                     <Receipt className="w-6 h-6" />
                     <span>{t('dashboard.payBills')}</span>
@@ -95,7 +93,7 @@ function DashboardPage() {
                   <Button 
                     variant="outline" 
                     className="h-24 flex flex-col gap-2 hover:border-primary hover:text-primary transition-all duration-200"
-                    onClick={() => navigate('/deposit')}
+                    onClick={() => navigate(ROUTES.DEPOSIT)}
                   >
                     <ArrowDownToLine className="w-6 h-6" />
                     <span>{t('dashboard.deposit')}</span>
@@ -104,7 +102,7 @@ function DashboardPage() {
                   <Button 
                     variant="outline" 
                     className="h-24 flex flex-col gap-2 hover:border-primary hover:text-primary transition-all duration-200"
-                    onClick={() => navigate('/transfer')}
+                    onClick={() => navigate(ROUTES.TRANSFER)}
                   >
                     <ArrowRightLeft className="w-6 h-6" />
                     <span>{t('dashboard.transfer')}</span>
@@ -129,7 +127,7 @@ function DashboardPage() {
                             <p className="text-sm text-muted-foreground">{t('dashboard.transferPromoDesc')}</p>
                           </div>
                         </div>
-                        <Button onClick={() => navigate('/transfer')} className="w-full sm:w-auto flex-shrink-0">
+                        <Button onClick={() => navigate(ROUTES.TRANSFER)} className="w-full sm:w-auto flex-shrink-0">
                           {t('dashboard.transfer')}
                         </Button>
                       </CardContent>
@@ -143,7 +141,7 @@ function DashboardPage() {
                         <AccountCard 
                           key={account.id} 
                           account={account} 
-                          onClick={() => navigate(`/account/${account.id}`)}
+                          onClick={() => navigate(generatePath(ROUTES.ACCOUNT_DETAILS, { id: account.id }))}
                         />
                       ))}
                     </div>
@@ -156,14 +154,14 @@ function DashboardPage() {
                         <CardDisplay 
                           key={card.id} 
                           card={card} 
-                          onClick={() => navigate(`/debit-card/${card.id}`)}
+                          onClick={() => navigate(generatePath(ROUTES.DEBIT_CARD_DETAILS, { id: card.id }))}
                         />
                       ))}
                       {creditCards.map(card => (
                         <CardDisplay 
                           key={card.id} 
                           card={card} 
-                          onClick={() => navigate(`/credit-card/${card.id}`)}
+                          onClick={() => navigate(generatePath(ROUTES.CREDIT_CARD_DETAILS, { id: card.id }))}
                         />
                       ))}
                     </div>
@@ -175,7 +173,7 @@ function DashboardPage() {
                   <motion.div variants={itemVariants} className="sticky top-24">
                     <div className="flex items-center justify-between mb-4">
                       <h2 className="text-xl font-semibold">{t('dashboard.recentActivity')}</h2>
-                      <Button variant="ghost" size="sm" className="text-primary">
+                      <Button variant="ghost" size="sm" className="text-primary" onClick={() => navigate(ROUTES.TRANSACTIONS)}>
                         {t('dashboard.viewAll')} <ChevronRight className="w-4 h-4 ml-1" />
                       </Button>
                     </div>
@@ -186,7 +184,7 @@ function DashboardPage() {
                             <TransactionItem 
                               key={tx.id} 
                               transaction={tx} 
-                              onClick={() => navigate(`/transaction/${tx.id}`)}
+                              onClick={() => navigate(generatePath(ROUTES.TRANSACTION_DETAILS, { id: tx.id }))}
                             />
                           ))}
                         </div>
@@ -200,7 +198,6 @@ function DashboardPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

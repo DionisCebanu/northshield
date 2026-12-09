@@ -1,9 +1,8 @@
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import RecipientListItem from '@/components/RecipientListItem.jsx';
 import ConfirmationModal from '@/components/ConfirmationModal.jsx';
 import { Card, CardContent } from '@/components/ui/card';
@@ -20,7 +19,7 @@ function RecipientsPage() {
   const [recipientToRemove, setRecipientToRemove] = useState(null);
 
   const handleEdit = (recipient) => {
-    navigate(`/fasttransfer/recipients/edit/${recipient.id}`);
+    navigate(generatePath(ROUTES.EDIT_RECIPIENT, { id: recipient.id }));
   };
 
   const handleRemoveClick = (recipient) => {
@@ -43,8 +42,7 @@ function RecipientsPage() {
         <title>Recipients - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -56,7 +54,7 @@ function RecipientsPage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate('/fasttransfer')}
+                onClick={() => navigate(ROUTES.FAST_TRANSFER)}
                 className="mb-2 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -71,7 +69,7 @@ function RecipientsPage() {
                   <p className="text-muted-foreground">Manage your FastTransfer contacts</p>
                 </div>
                 <Button 
-                  onClick={() => navigate('/fasttransfer/send')}
+                  onClick={() => navigate(ROUTES.SEND_MONEY)}
                   className="transition-all duration-200 active:scale-[0.98]"
                 >
                   <Plus className="w-4 h-4 mr-2" />
@@ -90,7 +88,7 @@ function RecipientsPage() {
                       Add contacts to easily send and request money without entering their details every time.
                     </p>
                     <Button 
-                      onClick={() => navigate('/fasttransfer/send')}
+                      onClick={() => navigate(ROUTES.SEND_MONEY)}
                       variant="outline"
                     >
                       <Plus className="w-4 h-4 mr-2" />
@@ -114,7 +112,6 @@ function RecipientsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
 
       <ConfirmationModal

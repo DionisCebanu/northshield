@@ -1,0 +1,70 @@
+
+> web@0.0.0 test:routing
+> node --test tests/routing.test.js
+
+TAP version 13
+# Ignoring incompatible saved data for northshield_accounts
+# Ignoring incompatible saved data for northshield_transactions
+# Subtest: every named path has one registration and unknown URLs have fallback
+ok 1 - every named path has one registration and unknown URLs have fallback
+  ---
+  duration_ms: 2.380005
+  type: 'test'
+  ...
+# Subtest: critical URLs are unchanged and corrected credit card target is registered
+ok 2 - critical URLs are unchanged and corrected credit card target is registered
+  ---
+  duration_ms: 0.302017
+  type: 'test'
+  ...
+# Subtest: malformed persisted account and transaction data do not replace seed data
+ok 3 - malformed persisted account and transaction data do not replace seed data
+  ---
+  duration_ms: 0.944621
+  type: 'test'
+  ...
+# Subtest: consecutive balance updates use latest shared snapshot and notify subscribers
+ok 4 - consecutive balance updates use latest shared snapshot and notify subscribers
+  ---
+  duration_ms: 0.473737
+  type: 'test'
+  ...
+# Subtest: storage read failure does not crash application initialization
+ok 5 - storage read failure does not crash application initialization
+  ---
+  duration_ms: 0.139061
+  type: 'test'
+  ...
+# Subtest: filter returning zero results stays empty; source is not mutated
+ok 6 - filter returning zero results stays empty; source is not mutated
+  ---
+  duration_ms: 0.294996
+  type: 'test'
+  ...
+# Subtest: account and credit card filtering is derived, not render/effect state feedback
+ok 7 - account and credit card filtering is derived, not render/effect state feedback
+  ---
+  duration_ms: 0.285212
+  type: 'test'
+  ...
+# Subtest: global transfer data is loaded synchronously from the shared store
+ok 8 - global transfer data is loaded synchronously from the shared store
+  ---
+  duration_ms: 0.9109
+  type: 'test'
+  ...
+# Subtest: shared layout owns navigation, not individual pages
+ok 9 - shared layout owns navigation, not individual pages
+  ---
+  duration_ms: 0.469371
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.791715

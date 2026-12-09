@@ -1,9 +1,8 @@
+import { ROUTES } from '@/routes/paths.js';
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -21,15 +20,15 @@ function InvestingProductDetailsPage() {
         <Helmet>
           <title>Product not found - NorthShield Bank</title>
         </Helmet>
-        <div className="min-h-screen flex flex-col bg-background">
-          <Header />
+        <div className="flex-1 flex flex-col bg-background">
+
           <main className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <h1 className="text-2xl font-bold mb-4">Product not found</h1>
-              <Button onClick={() => navigate('/investing')}>Return to investing</Button>
+              <Button onClick={() => navigate(ROUTES.INVESTING_PRODUCTS)}>Return to investing</Button>
             </div>
           </main>
-          <Footer />
+
         </div>
       </>
     );
@@ -61,8 +60,7 @@ function InvestingProductDetailsPage() {
         <meta name="description" content={`View holdings and performance for your ${product.productType} account`} />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -74,7 +72,7 @@ function InvestingProductDetailsPage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate('/investing')}
+                onClick={() => navigate(ROUTES.INVESTING_PRODUCTS)}
                 className="mb-4 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -198,7 +196,6 @@ function InvestingProductDetailsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

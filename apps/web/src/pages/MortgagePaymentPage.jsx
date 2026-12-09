@@ -1,10 +1,10 @@
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 
 import React, { useState } from 'react';
+import { useSafeBack } from '@/routes/useSafeBack.js';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,6 +19,7 @@ import { useTranslation } from '@/hooks/useTranslation.js';
 
 function MortgagePaymentPage() {
   const navigate = useNavigate();
+  const goBack = useSafeBack(ROUTES.CREDIT_PRODUCTS);
   const { accounts, updateBalance } = useAccounts();
   const { t } = useTranslation();
   const [payments, setPayments] = useLocalStorage('northshield_payments', []);
@@ -36,15 +37,15 @@ function MortgagePaymentPage() {
 
   if (!product) {
     return (
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
+
         <main className="flex-1 flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-2xl font-bold mb-4">{t('creditProducts.notFound')}</h1>
-            <Button onClick={() => navigate('/accounts')}>{t('common.back')}</Button>
+            <Button onClick={() => navigate(ROUTES.ACCOUNTS_HUB)}>{t('common.back')}</Button>
           </div>
         </main>
-        <Footer />
+
       </div>
     );
   }
@@ -92,7 +93,7 @@ function MortgagePaymentPage() {
     if (step > 1 && step < 5) {
       setStep(prev => prev - 1);
     } else {
-      navigate(-1);
+      goBack();
     }
   };
 
@@ -133,8 +134,7 @@ function MortgagePaymentPage() {
         <title>{t('paymentFlow.mortgageTitle')} - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -370,7 +370,7 @@ function MortgagePaymentPage() {
                     </div>
 
                     <div className="pt-6">
-                      <Button className="w-full" onClick={() => navigate(`/credit-products/mortgage/${product.id}`)}>
+                      <Button className="w-full" onClick={() => navigate(generatePath(ROUTES.MORTGAGE_DETAILS, { id: product.id }))}>
                         {t('paymentFlow.backToAccount')}
                       </Button>
                     </div>
@@ -381,7 +381,6 @@ function MortgagePaymentPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

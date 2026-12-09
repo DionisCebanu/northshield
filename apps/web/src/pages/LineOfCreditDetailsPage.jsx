@@ -1,10 +1,10 @@
+import { ROUTES } from '@/routes/paths.js';
 
 import React from 'react';
+import { useSafeBack } from '@/routes/useSafeBack.js';
 import { Helmet } from 'react-helmet';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -15,6 +15,7 @@ import { useTranslation } from '@/hooks/useTranslation.js';
 function LineOfCreditDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const goBack = useSafeBack(ROUTES.CREDIT_PRODUCTS);
   const { t } = useTranslation();
   const product = creditProducts.find(p => p.id === id && p.productType === 'Line of Credit');
 
@@ -24,15 +25,15 @@ function LineOfCreditDetailsPage() {
         <Helmet>
           <title>{t('creditProducts.notFound')} - NorthShield Bank</title>
         </Helmet>
-        <div className="min-h-screen flex flex-col bg-background">
-          <Header />
+        <div className="flex-1 flex flex-col bg-background">
+
           <main className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <h1 className="text-2xl font-bold mb-4">{t('creditProducts.notFound')}</h1>
-              <Button onClick={() => navigate('/credit-products')}>{t('creditProducts.returnToCredit')}</Button>
+              <Button onClick={() => navigate(ROUTES.CREDIT_PRODUCTS)}>{t('creditProducts.returnToCredit')}</Button>
             </div>
           </main>
-          <Footer />
+
         </div>
       </>
     );
@@ -63,8 +64,7 @@ function LineOfCreditDetailsPage() {
         <meta name="description" content="Manage your line of credit account and make payments" />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -76,7 +76,7 @@ function LineOfCreditDetailsPage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate(-1)}
+                onClick={() => goBack()}
                 className="mb-4 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -96,7 +96,7 @@ function LineOfCreditDetailsPage() {
                 </div>
                 <Button 
                   size="lg"
-                  onClick={() => navigate('/line-of-credit/pay')}
+                  onClick={() => navigate(ROUTES.LINE_OF_CREDIT_PAYMENT)}
                 >
                   {t('creditProducts.makePayment')}
                 </Button>
@@ -187,7 +187,6 @@ function LineOfCreditDetailsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

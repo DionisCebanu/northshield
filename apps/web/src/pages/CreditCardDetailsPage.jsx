@@ -1,10 +1,12 @@
+import { generatePath, useParams, useNavigate } from 'react-router-dom';
+import { DEFAULT_FILTERS, filterTransactions } from '@/lib/filterTransactions.js';
+import { useLocalStorage } from '@/hooks/useLocalStorage.js';
+import { ROUTES } from '@/routes/paths.js';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
+import { useSafeBack } from '@/routes/useSafeBack.js';
 import { Helmet } from 'react-helmet';
-import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import CardDisplay from '@/components/CardDisplay.jsx';
 import TransactionItem from '@/components/TransactionItem.jsx';
 import TransactionDetailsModal from '@/components/TransactionDetailsModal.jsx';
@@ -15,28 +17,29 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { ArrowLeft, CreditCard as CreditCardIcon } from 'lucide-react';
-import { creditCards, transactions } from '@/data/mockData.js';
+import { creditCards } from '@/data/mockData.js';
+import { useTransfers } from '@/hooks/useTransfers.js';
 import { useTranslation } from '@/hooks/useTranslation.js';
 import { useCardStatus } from '@/hooks/useCardStatus.js';
 
 function CreditCardDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const goBack = useSafeBack(ROUTES.ACCOUNTS_HUB);
   const { t } = useTranslation();
   const { getCardStatus } = useCardStatus();
   
   // All useState declarations at the top, before any conditional logic
   const [selectedTransaction, setSelectedTransaction] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [filteredTransactions, setFilteredTransactions] = useState([]);
-  const [currentStatus, setCurrentStatus] = useState('Active');
+  const [savedFilters, setSavedFilters] = useLocalStorage('northshield_tx_filters', DEFAULT_FILTERS);
+  const { transactions } = useTransfers();
 
   const card = creditCards.find(c => c.id === id);
 
-  // Initialize currentStatus after card is found
-  if (card && currentStatus === 'Active' && card.status !== 'Active') {
-    setCurrentStatus(getCardStatus(card.id, card.status));
-  }
+  const currentStatus = card ? getCardStatus(card.id, card.status) : 'Active';
+  const cardTransactions = useMemo(() => transactions.filter(t => t.cardId === id), [transactions, id]);
+  const filteredTransactions = useMemo(() => filterTransactions(cardTransactions, savedFilters), [cardTransactions, savedFilters]);
 
   if (!card) {
     return (
@@ -44,27 +47,20 @@ function CreditCardDetailsPage() {
         <Helmet>
           <title>{t('cards.notFound')} - NorthShield Bank</title>
         </Helmet>
-        <div className="min-h-screen flex flex-col bg-background">
-          <Header />
+        <div className="flex-1 flex flex-col bg-background">
+
           <main className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <h1 className="text-2xl font-bold mb-4">{t('cards.notFound')}</h1>
-              <Button onClick={() => navigate('/')}>{t('accounts.returnToDashboard')}</Button>
+              <Button onClick={() => navigate(ROUTES.DASHBOARD)}>{t('accounts.returnToDashboard')}</Button>
             </div>
           </main>
-          <Footer />
+
         </div>
       </>
     );
   }
 
-  const cardTransactions = transactions.filter(t => t.cardId === id);
-
-  // Initialize filteredTransactions if empty
-  if (filteredTransactions.length === 0 && cardTransactions.length > 0) {
-    setFilteredTransactions(cardTransactions);
-  }
-  
   const utilizationPercent = (card.currentBalance / card.creditLimit) * 100;
 
   const formatCurrency = (amount) => {
@@ -95,8 +91,7 @@ function CreditCardDetailsPage() {
         <meta name="description" content={`Manage your ${card.cardType} credit card and view transactions`} />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -108,7 +103,7 @@ function CreditCardDetailsPage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate(-1)}
+                onClick={() => goBack()}
                 className="mb-4 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -132,7 +127,7 @@ function CreditCardDetailsPage() {
                 <Button 
                   size="lg" 
                   className="w-full md:w-auto"
-                  onClick={() => navigate(`/cards/credit/${card.id}/pay`)}
+                  onClick={() => navigate(generatePath(ROUTES.CREDIT_CARD_PAYMENT, { id: card.id }))}
                 >
                   <CreditCardIcon className="w-5 h-5 mr-2" />
                   {t('cards.payCard')}
@@ -188,8 +183,8 @@ function CreditCardDetailsPage() {
                 <h2 className="text-2xl font-semibold mb-4">{t('cards.recentTransactions')}</h2>
                 
                 <TransactionFilter 
-                  transactions={cardTransactions} 
-                  onFilter={setFilteredTransactions} 
+                  savedFilters={savedFilters}
+                  setSavedFilters={setSavedFilters} 
                 />
 
                 <div className="mb-4 text-sm text-muted-foreground">
@@ -228,7 +223,6 @@ function CreditCardDetailsPage() {
                   <CardLockButton 
                     cardId={card.id} 
                     initialStatus={card.status} 
-                    onStatusChange={setCurrentStatus} 
                   />
                 </CardContent>
               </Card>
@@ -236,7 +230,6 @@ function CreditCardDetailsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
 
       <TransactionDetailsModal

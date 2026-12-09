@@ -1,9 +1,8 @@
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import ConfirmationModal from '@/components/ConfirmationModal.jsx';
 import PayeeCard from '@/components/PayeeCard.jsx';
 import { Card, CardContent } from '@/components/ui/card';
@@ -86,8 +85,7 @@ function BillPaymentsPage() {
         <title>{t('billPayments.title')} - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -107,14 +105,14 @@ function BillPaymentsPage() {
                 <div className="flex gap-3">
                   <Button 
                     variant="outline"
-                    onClick={() => navigate('/payments/history')}
+                    onClick={() => navigate(ROUTES.BILL_PAYMENT_HISTORY)}
                     className="transition-all duration-200 active:scale-[0.98]"
                   >
                     <History className="w-4 h-4 mr-2" />
                     {t('billPayments.history')}
                   </Button>
                   <Button 
-                    onClick={() => navigate('/payments/add-payee')}
+                    onClick={() => navigate(ROUTES.ADD_PAYEE)}
                     className="transition-all duration-200 active:scale-[0.98]"
                   >
                     <Plus className="w-4 h-4 mr-2" />
@@ -134,7 +132,7 @@ function BillPaymentsPage() {
                       {t('billPayments.noPayeesDesc')}
                     </p>
                     <Button 
-                      onClick={() => navigate('/payments/add-payee')}
+                      onClick={() => navigate(ROUTES.ADD_PAYEE)}
                       variant="outline"
                     >
                       <Plus className="w-4 h-4 mr-2" />
@@ -148,10 +146,10 @@ function BillPaymentsPage() {
                     <PayeeCard 
                       key={payee.id}
                       payee={payee}
-                      onEdit={(p) => navigate(`/payments/edit-payee/${p.id}`)}
+                      onEdit={(p) => navigate(generatePath(ROUTES.EDIT_PAYEE, { id: p.id }))}
                       onRemove={(p) => openModal('remove', p)}
                       onToggleStatus={(p, action) => openModal(action, p)}
-                      onPay={(p) => navigate(`/payments/pay/${p.id}`)}
+                      onPay={(p) => navigate(generatePath(ROUTES.PAY_BILL, { payeeId: p.id }))}
                     />
                   ))}
                 </div>
@@ -160,7 +158,6 @@ function BillPaymentsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
 
       <ConfirmationModal

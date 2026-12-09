@@ -1,9 +1,8 @@
+import { generatePath, useNavigate } from 'react-router-dom';
+import { ROUTES } from '@/routes/paths.js';
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import TransferSummaryCard from '@/components/TransferSummaryCard.jsx';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -20,7 +19,7 @@ function GlobalTransferPage() {
 
   const handleNewTransfer = () => {
     clearGlobalTransferState();
-    navigate('/fasttransfer/global/new');
+    navigate(ROUTES.COUNTRY_SELECTION);
   };
 
   const containerVariants = {
@@ -39,8 +38,7 @@ function GlobalTransferPage() {
         <title>{t('globalTransfer.title')} - NorthShield Bank</title>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
@@ -121,7 +119,7 @@ function GlobalTransferPage() {
               <motion.div variants={itemVariants}>
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-2xl font-semibold">{t('globalTransfer.recentTransfers')}</h2>
-                  <Button variant="ghost" size="sm" onClick={() => navigate('/fasttransfer/global/history')}>
+                  <Button variant="ghost" size="sm" onClick={() => navigate(ROUTES.GLOBAL_TRANSFER_HISTORY)}>
                     {t('globalTransfer.viewHistory')}
                   </Button>
                 </div>
@@ -134,7 +132,7 @@ function GlobalTransferPage() {
                           <TransferSummaryCard 
                             key={transfer.id} 
                             transfer={transfer} 
-                            onClick={() => navigate(`/fasttransfer/global/transfer/${transfer.id}`)}
+                            onClick={() => navigate(generatePath(ROUTES.GLOBAL_TRANSFER_DETAILS, { id: transfer.id }))}
                           />
                         ))}
                       </div>
@@ -158,7 +156,6 @@ function GlobalTransferPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );

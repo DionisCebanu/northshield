@@ -1,25 +1,27 @@
+import { ROUTES } from '@/routes/paths.js';
 import React, { useState } from 'react';
+import { useSafeBack } from '@/routes/useSafeBack.js';
 import { Helmet } from 'react-helmet';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header.jsx';
-import Footer from '@/components/Footer.jsx';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { ArrowLeft, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { transactions } from '@/data/mockData.js';
+import { useTransfers } from '@/hooks/useTransfers.js';
 import { useTranslation } from '@/hooks/useTranslation.js';
 
 function TransactionDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const goBack = useSafeBack(ROUTES.TRANSACTIONS);
   const { t } = useTranslation();
   const [isDisputing, setIsDisputing] = useState(false);
   const [disputeSubmitted, setDisputeSubmitted] = useState(false);
 
+  const { transactions } = useTransfers();
   const transaction = transactions.find(t => t.id === id);
 
   if (!transaction) {
@@ -28,15 +30,15 @@ function TransactionDetailsPage() {
         <Helmet>
           <title>{t('transactions.notFound')} - NorthShield Bank</title>
         </Helmet>
-        <div className="min-h-screen flex flex-col bg-background">
-          <Header />
+        <div className="flex-1 flex flex-col bg-background">
+
           <main className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <h1 className="text-2xl font-bold mb-4">{t('transactions.notFound')}</h1>
-              <Button onClick={() => navigate('/')}>{t('accounts.returnToDashboard')}</Button>
+              <Button onClick={() => navigate(ROUTES.DASHBOARD)}>{t('accounts.returnToDashboard')}</Button>
             </div>
           </main>
-          <Footer />
+
         </div>
       </>
     );
@@ -78,8 +80,7 @@ function TransactionDetailsPage() {
         <meta name="description" content={`Transaction details for ${transaction.merchant}`} />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-background">
-        <Header />
+      <div className="flex-1 flex flex-col bg-background">
 
         <main className="flex-1">
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -91,7 +92,7 @@ function TransactionDetailsPage() {
             >
               <Button
                 variant="ghost"
-                onClick={() => navigate(-1)}
+                onClick={() => goBack()}
                 className="mb-4 transition-all duration-200 active:scale-[0.98]"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
@@ -197,7 +198,7 @@ function TransactionDetailsPage() {
                       </div>
                     </div>
                     <Button 
-                      onClick={() => navigate('/')}
+                      onClick={() => navigate(ROUTES.DASHBOARD)}
                       className="transition-all duration-200 active:scale-[0.98]"
                     >
                       {t('accounts.returnToDashboard')}
@@ -209,7 +210,6 @@ function TransactionDetailsPage() {
           </div>
         </main>
 
-        <Footer />
       </div>
     </>
   );
